@@ -1,0 +1,166 @@
+ENERGY METER DETAILS (एनर्जी मीटर),,,,,,,,,CURRENT TRANSFORMER (CT) - MASTER TECHNICAL REGISTER / रजिस्टर,,,,,,,,,,,,,,,,,,,,
+अ.क्र.,फिडरचे नाव (Feeder Name),CT Ratio,MF,मीटर क्र. (Meter Serial No),Make,Model,Type,,"विविध सी.टी. (CT) उपकरणांचे तांत्रिक तपशील, गुणोत्तर (Ratio), अचूकता वर्ग आणि बर्डन नोंदवण्यासाठी प्रपत्र",,,,,,,,,,,,,,,,,,,,
+1,33 KV INCOMMER,200/100/1-1 A,900,M32450021966,SECURE ,Premier 551,,,,,,,,,,,,,,,,,,,,,,,
+2,T/F NO. 1 H.V. SIDE,600/300/1-1 A,600,X1095238,SECURE ,Premier 300,E3M054,,"Sr. No.
+(क्र.)","Location / Feeder Name
+(लोकेशन / फीडर नाव)","Make / Manufacturer
+(निर्माता)","Serial Number
+(अनुक्रमांक)","Year of Mfg
+(उत्पादन वर्ष)","Type
+(Oil Filled / Dry / Resin)",,"Insulation Level
+(kV / kVp)","STC Rating
+(kA / 1s)",,,"Ratio(s)
+(A/A)",,"Core 1 Class & Burden
+(Protection / 5P10)","Core 2 Class & Burden
+(Metering / 0.5)",,,,,,
+3,T/F NO. 2 H.V. SIDE,400/200/100/1-1-1 A,80,X1095384,SECURE ,Premier 300,E3M054,,1,33 K.V. INCOMMER,Prasanna Electrotech,SV/DR/18140/41,2021,Outdoor Dry type ,,12/28/75,13.1,,,200-400/5,,"15VA, Class 5P10","15VA, Class 0.5",,,,,,
+4,T/F NO. 1 L.V. SIDE,400/200/5-5 A,60,XD596070,SECURE ,Premier 551,,,2,33 K.V. INCOMMER,Prasanna Electrotech,SV/DR/18136/37,2021,Outdoor Dry type ,,12/28/75,13.1,,,200-400/5,,"15VA, Class 5P10","15VA, Class 0.5",,,,,,
+5,T/F NO. 2 L.V. SIDE ,600/300/5-5 A,40,X0400243,SECURE ,Premier 551,,,3,33 K.V. INCOMMER,Prasanna Electrotech,SV/DR/18126/27,2021,Outdoor Dry type ,,12/28/75,13.1,,,300-600/5,,"15VA, Class 5P20","10VA, Class 0.2S",,,,,,
+6,11 KV PARGAON FDR ( 201 ),400/200/5-5 A,40,M32450003002,SECURE ,Premier 551,S3E651,,4,POWER TRANSFORMER NO.1,Prasanna Electrotech,SV/DR/24927,,Outdoor Dry type ,,36/70/170,25,,,400-800/1,,"20VA, Class 5P20","15VA, Class 0.2S",,,,,,
+7,SPARE ( 202 ),-,-,MSP46202,SECURE,Premier 250,E3M055,,5,POWER TRANSFORMER NO.1,Prasanna Electrotech,SV/DR/24928,,Outdoor Dry type ,,12/28/75,13.1,,,200-400/5,,"15VA, Class 0.5","15VA, Class 5P10",,,,,,
+8,11 KV NAVGHAR FDR ( 203 ),400/200/5-5 A,40,M32450003001,SECURE ,Premier 551,,,6,POWER TRANSFORMER NO.1,ELCONT,3015/C-17,1995,Outdoor Oil Filled,,,,,,,,"15VA, CLASS 5P","15VA, CLASS 0.5",,,,,,
+9,11 KV D.F.C.C. RAILWAY EXPRESS FDR (204),400/200/5-5 A,40,M32450003452,SECURE ,Premier 551,,,7,POWER TRANSFORMER NO.2,Prasanna Electrotech,SV/OD/1637,2014,Outdoor Oil Filled,,36/70/170,26.2,,,400-200-100/1,,,,,,,,,
+10,11 KV SAPHALA FDR (205),400/200/5-5 A,40,M32450003003,SECURE,Premier 551,,,8,POWER TRANSFORMER NO.2,Prasanna Electrotech,SV/OD/1630,2014,Outdoor Oil Filled,,36/70/170,26.2,,,400-200-100/1,,,,,,,,,
+11,SPHARE (206),-,-,XD502705,SECURE,,,,9,POWER TRANSFORMER NO.2,Prasanna Electrotech,,,Outdoor Oil Filled,,,,,,,,,,,,,,,
+12,SUBSTATION METER,50/5A,10,M22440014920,HPL,,,,10,L.V.1,,,,,,,,,,,,,,,,,,,
+13,SECTION METER,5125009168,,M12530092771,SCHNEIDER ,,,,11,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,12,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,13,L.V.2,Prasanna Electrotech,SV/OD/1898,2014,Outdoor Oil Filled,,12/28/75,13.1,,,600-300/5,,"15VA, Class 5P10","15VA, Class 0.5",,,,,,
+⚡ ३३/११ केव्ही पॉवर ट्रान्सफॉर्मर तुलनात्मक तांत्रिक तपशील (COMPARATIVE TECHNICAL DATA SHEET),,,,,,,,,14,,Prasanna Electrotech,SV/OD/1900,2014,Outdoor Oil Filled,,12/28/75,13.1,,,600-300/5,,"15VA, Class 5P10","15VA, Class 0.5",,,,,,
+"निर्माता: Telawne Power Equipments Pvt. Ltd. | रेटिंग: 5000 kVA (5 MVA), 33 kV / 11 kV | ट्रान्सफॉर्मर क्र. १ व २ बैठक व्यवस्था व तुलना",,,,,,,,,15,,Prasanna Electrotech,SV/OD/1894,2014,Outdoor Oil Filled,,12/28/75,13.1,,,600-300/5,,"15VA, Class 5P10","15VA, Class 0.5",,,,,,
+,,,,,,,,,16,11 KV SAPHALA FEEDER,Prasanna Electrotech,SV/OD/5803,2013,Outdoor Oil Filled,,12/28/75,13.1,,,200-400/5,,"15VA, Class 5P10","15VA, Class 0.5",,,,,,
+"अ.क्र.
+(Sr. No.)","श्रेणी
+(Category)","तांत्रिक मापदंड / तपशील
+(Technical Parameter)","ट्रान्सफॉर्मर क्र. १ (PTR-1)
+Serial No: TPE - 2361","ट्रान्सफॉर्मर क्र. २ (PTR-2)
+Serial No: TPE - 2360","एकक व संदर्भ
+(Unit & Reference)","तुलना व शेरा
+(Technical Remarks / Comparison)",,,17,,Prasanna Electrotech,SV/OD/5844,2013,Outdoor Oil Filled,,12/28/75,13.1,,,200-400/5,,"15VA, Class 5P10","15VA, Class 0.5",,,,,,
+🔹 General Information,,,,,,,,,18,,Prasanna Electrotech,SV/OD/1603,2013,Outdoor Oil Filled,,12/28/75,13.1,,,200-400/5,,"15VA, Class 5P10","15VA, Class 0.5",,,,,,
+1,General Information,निर्माता (Manufacturer),Telawne Power Equipments Pvt. Ltd.,Telawne Power Equipments Pvt. Ltd.,"Navi Mumbai, India",दोन्ही एकसमान (Identical),,,19,11 KV DFCCIL RAILWAY FEEDER,Prasanna Electrotech,SV/OD/,,,,,,,,,,,,,,,,,
+2,General Information,सिरीयल नंबर (Serial Number),TPE - 2361,TPE - 2360,निर्माता अनुक्रमांक,⚠️ तफावत: स्वतंत्र युनिट क्रमांक,,,20,,Prasanna Electrotech,SV/OD/,,,,,,,,,,,,,,,,,
+3,General Information,मानक संदर्भ (Standard Reference),IS 2026 - 1977 / IEC 60076,IS 2026 - 1977 / IEC 60076,Indian Standard,दोन्ही एकसमान (Identical),,,,,Prasanna Electrotech,SV/OD/,,,,,,,,,,,,,,,,,
+4,General Information,उत्पादन वर्ष (Year of Manufacture),2014,2014,Year,दोन्ही एकसमान (Identical),,,,11 KV NAGHAR FEEDER,Prasanna Electrotech,SV/OD/2500,2015,Outdoor Oil Filled,,12/28/75,13.1,,,200-400/5,,"15VA, Class 5P10","15VA, Class 0.5",,,,,,
+5,General Information,प्रकार (Type),Outdoor Oil Immersed Step-Down,Outdoor Oil Immersed Step-Down,Substation Duty,दोन्ही एकसमान (Identical),,,,,Prasanna Electrotech,SV/OD/1598,2014,Outdoor Oil Filled,,12/28/75,13.1,,,200-400/5,,"15VA, Class 5P10","15VA, Class 0.5",,,,,,
+🔹 Electrical Ratings,,,,,,,,,,,Prasanna Electrotech,SV/OD/1603,2022,Outdoor Dry type ,,12/28/75,13.1,,,200-400/5,,"15VA, Class 0.2S","15VA, Class 5P10",,,,,,
+6,Electrical Ratings,रेटेड क्षमता (Rated Power / Capacity),5000 kVA (5 MVA),5000 kVA (5 MVA),kVA,दोन्ही एकसमान (Identical),,,,11 KV PARGAON FEEDER,Prasanna Electrotech,AE/11/CT/03/183,2016,Outdoor Oil Filled,,12/28/75,13.1,,,200-400/5,,"15VA, Class 5P10","15VA, Class 0.5",,,,,,
+7,Electrical Ratings,रेटेड फ्रिक्वेन्सी (Rated Frequency),50,50,Hz,दोन्ही एकसमान (Identical),,,,,Prasanna Electrotech,AE/11/CT/03/185,2016,Outdoor Oil Filled,,12/28/75,13.1,,,200-400/5,,"15VA, Class 5P10","15VA, Class 0.5",,,,,,
+8,Electrical Ratings,फेज संख्या (Number of Phases),3 Phase / 3 Phase,3 Phase / 3 Phase,HV / LV,दोन्ही एकसमान (Identical),,,,,Prasanna Electrotech,SV/OD/1092,2014,Outdoor Oil Filled,,12/28/75,25,,,200-400/5,,"15VA, Class 5P10","15VA, Class 0.5",,,,,,
+9,Electrical Ratings,HV रेटेड व्होल्टेज (HV Rated Voltage),33000,33000,Volts (33 kV),दोन्ही एकसमान (Identical),,,,,,,,,,,,,,,,,,,,,,,
+10,Electrical Ratings,LV रेटेड व्होल्टेज (LV Rated Voltage),11000,11000,Volts (11 kV),दोन्ही एकसमान (Identical),,,,,,,,,,,,,,,,,,,,,,,
+11,Electrical Ratings,HV रेटेड फुल लोड करंट (HV Full Load Current),87.48,87.48,Amperes (A),दोन्ही एकसमान (Identical),,,,,,,,,,,,,,,,,,,,,,,
+12,Electrical Ratings,LV रेटेड फुल लोड करंट (LV Full Load Current),262.44,262.44,Amperes (A),दोन्ही एकसमान (Identical),,,,,,,,,,,,,,,,,,,,,,,
+13,Electrical Ratings,शॉर्ट सर्किट इम्पिडन्स (% Impedance / %Z),7.26%,7.30%,At Rated Base (75°C),⚠️ तफावत: ०.०४% (०.५५% फरक) - पॅरालेल ऑपरेशनसाठी अत्यंत आदर्श,,,,,,,,,,,,,,,,,,,,,,,
+14,Electrical Ratings,व्हेक्टर ग्रुप (Vector Group),Dyn11,Dyn11,Delta Pri / Star Sec (+30°),दोन्ही एकसमान (फेज शिफ्ट शून्य - समांतर जोडणीस पूरक),,,"विविध पी.टी. (PT / VT) उपकरणांचे व्होल्टेज प्रमाण (Voltage Ratio), अचूकता वर्ग, बर्डन व व्होल्टेज फॅक्टर तपशील",,,,,,,,,,,,,,,,,,,,
+🔹 Cooling & Insulation,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+15,Cooling & Insulation,कुलिंग पद्धत (Type of Cooling),ONAN,ONAN,Oil Natural Air Natural,दोन्ही एकसमान (Identical),,,"Sr. No.
+(क्र.)","Location / Bus / Feeder
+(लोकेशन / बस / फीडर)","Make / Manufacturer
+(निर्माता)","Serial Number
+(अनुक्रमांक)","Year of Mfg
+(वर्ष)","Type
+(Oil / Resin / Electromagnetic)","Rated Primary Voltage
+(V / kV)","Secondary Voltage 1
+(V)",,,"Accuracy Class
+",,,,"Insulation Level
+(kV / kVp)",,,,,,
+16,Cooling & Insulation,तेलाची कमाल तापमान वाढ (Max Temp Rise in Oil),45,45,°C,दोन्ही एकसमान (Identical),,,1,33 K.V. INCOMMER,Prasanna Electrotech,SV/DR/18156/57,2021,Outdoor Dry type ,33000 / √3 V,110 / √3 V,,,0.2S+ps (100 VA),,,,36/70/170,,,,,,
+17,Cooling & Insulation,वाइंडिंग कमाल तापमान वाढ (Max Temp Rise in Winding),50,50,°C,दोन्ही एकसमान (Identical),,,2,33 K.V. INCOMMER,Prasanna Electrotech,SV/DR/18154/55,2021,Outdoor Dry type ,33000 / √3 V,110 / √3 V,,,0.2+3P+3P 50/30/50VA,,,,36/70/170,,,,,,
+18,Cooling & Insulation,HV बेसिक इम्पल्स लेव्हल (HV BIL),170,170,kVp,दोन्ही एकसमान (Identical),,,3,33 K.V. INCOMMER,Prasanna Electrotech,SV/DR/18158/59,2021,Outdoor Dry type ,33000 / √3 V,110 / √3 V,,,0.2S (50 VA)+3p (100 VA),,,,36/70/170,,,,,,
+19,Cooling & Insulation,HV पॉवर फ्रिक्वेन्सी व्होल्टेज (HV PFV),70,70,kV rms,दोन्ही एकसमान (Identical),,,4,POWER TRANSFORMER NO.1&2,Prasanna Electrotech,SV/OD/1654,2014,,33000 / √3 V,110 / √3 V,,,3P+3P+0.2 (50 VA),,,,36/70/170,,,,,,
+20,Cooling & Insulation,LV बेसिक इम्पल्स लेव्हल (LV BIL),75,75,kVp,दोन्ही एकसमान (Identical),,,5,POWER TRANSFORMER NO.1&3,Prasanna Electrotech,SV/OD/387,2013,,33000 / √3 V,110 / √3 V,,,3P+3P+0.2 (50 VA),,,,36/70/170,,,,,,
+21,Cooling & Insulation,LV पॉवर फ्रिक्वेन्सी व्होल्टेज (LV PFV),28,28,kV rms,दोन्ही एकसमान (Identical),,,6,POWER TRANSFORMER NO.1&4,Prasanna Electrotech,SV/OD/433,2013,,33000 / √3 V,110 / √3 V,,,3P+3P+0.2 (50 VA),,,,36/70/170,,,,,,
+🔹 Weights & Oil Capacity,,,,,,,,,7,L.V.1,Prasanna Electrotech,SV/OD/1641,2014,,11000 / √3 V,110 / √3 V,,,3P+0.5 (50VA),,,,28/75,,,,,,
+22,Weights & Oil Capacity,कोर व वाइंडिंग वजन (Core & Winding Weight),7850,7850,kg,दोन्ही एकसमान (Identical),,,8,,Prasanna Electrotech,SV/OD/1643,2014,,11000 / √3 V,110 / √3 V,,,3P+0.5 (50VA),,,,28/75,,,,,,
+23,Weights & Oil Capacity,इन्सुलेटिंग ऑइल वजन (Oil Weight),3145,3145,kg,दोन्ही एकसमान (Identical),,,9,,Prasanna Electrotech,SV/OD/1651,2014,,11000 / √3 V,110 / √3 V,,,3P+0.5 (50VA),,,,28/75,,,,,,
+24,Weights & Oil Capacity,ट्रान्सफॉर्मर एकूण वजन (Total Weight),14495,14495,kg,दोन्ही एकसमान (Identical),,,10,L.V.2,Prasanna Electrotech,SV/OD/1650,2014,Outdoor Oil Filled,11000 / √3 V,110 / √3 V,,,3P+0.5 (50VA),,,,28/75,,,,,,
+25,Weights & Oil Capacity,एकूण तेलाचे प्रमाण (Total Oil Volume),3700,3700,Liters,दोन्ही एकसमान (Identical),,,11,,Prasanna Electrotech,SV/OD/1646,2014,Outdoor Oil Filled,11000 / √3 V,110 / √3 V,,,3P+0.5 (50VA),,,,28/75,,,,,,
+26,Weights & Oil Capacity,OLTC चेंबर तेलाचे प्रमाण (OLTC Oil Volume),380,380,Liters,दोन्ही एकसमान (Identical),,,12,,Prasanna Electrotech,SV/OD/1644,2014,Outdoor Oil Filled,11000 / √3 V,110 / √3 V,,,3P+0.5 (50VA),,,,28/75,,,,,,
+🔹 OLTC & Protection CT,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+27,OLTC & Protection CT,OLTC निर्माता व मॉडेल (OLTC Make & Type),"CTR, Pune / EO 16","CTR, Pune / EO 16",On-Load Tap Changer,दोन्ही एकसमान (Identical),,,,,,,,,,,,,,,,,,,,,,,
+28,,,,,"34,650 V ते 28,050 V",दोन्ही एकसमान (Identical),,,,,,,,,,,,,,,,,,,,,,,
+29,,,,,1.25% प्रति स्टेप,दोन्ही एकसमान (Identical),,,,,,,,,,,,,,,,,,,,,,,
+30,OLTC & Protection CT,वाइंडिंग टेम्परेचर इंडिकेटर CT (WTI CT Ratio),263 / 5 A,263 / 5 A,Amperes (A),दोन्ही एकसमान (Identical),,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+⚡ ON-LOAD TAP CHANGER (OLTC) VOLTAGE TABLE (17 STEPS) - CTR EO 16,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+टीप: हा OLTC टॅप चार्ट दोन्ही ट्रान्सफॉर्मर्ससाठी (PTR 1 व PTR 2) तंतोतंत लागू आहे.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+टॅप क्र. (Tap Pos.),प्रि-सिलेक्ट जोडणी (Pre-Selector),स्विच जोडणी (Sel. Switch),HV व्होल्टेज (Volts),LV व्होल्टेज (Volts),टॅपिंग % (Tap %),स्थिती / शेरा (Tap Status),,,,,,,,,,,,,,,,,,,,,,,
+1,P-Q,C-1,"34,650.0","11,000.0",+5.00%,कमाल HV टॅप (किमान LV बूस्ट),,,,,,,,,,,,,,,,,,,,,,,
+2,P-Q,C-2,"34,237.5","11,000.0",+3.75%,उच्च व्होल्टेज स्टेप,,,,,,,,,,,,,,,,,,,,,,,
+3,P-Q,C-3,"33,825.0","11,000.0",+2.50%,उच्च व्होल्टेज स्टेप,,,,,,,,,,,,,,,,,,,,,,,
+4,P-Q,C-4,"33,412.5","11,000.0",+1.25%,उच्च व्होल्टेज स्टेप,,,,,,,,,,,,,,,,,,,,,,,
+5 (Normal),P-Q,C-5,"33,000.0","11,000.0",0.00%,⭐ सामान्य ऑपरेटिंग टॅप (Normal 33kV),,,,,,,,,,,,,,,,,,,,,,,
+6,P-Q,C-6,"32,587.5","11,000.0",-1.25%,व्होल्टेज ड्रॉप कॉम्पेंसेशन,,,,,,,,,,,,,,,,,,,,,,,
+7,P-Q,C-7,"32,175.0","11,000.0",-2.50%,व्होल्टेज ड्रॉप कॉम्पेंसेशन,,,,,,,,,,,,,,,,,,,,,,,
+8,P-Q,C-8,"31,762.5","11,000.0",-3.75%,व्होल्टेज ड्रॉप कॉम्पेंसेशन,,,,,,,,,,,,,,,,,,,,,,,
+9,P-Q,C-9,"31,350.0","11,000.0",-5.00%,व्होल्टेज ड्रॉप कॉम्पेंसेशन,,,,,,,,,,,,,,,,,,,,,,,
+9',P-R,C-9',"31,350.0","11,000.0",-5.00%,ट्रान्झिशन टॅप (Changeover Step),,,,,,,,,,,,,,,,,,,,,,,
+10,P-R,C-1,"30,937.5","11,000.0",-6.25%,कमी ग्रिड व्होल्टेज स्टेप,,,,,,,,,,,,,,,,,,,,,,,
+11,P-R,C-2,"30,525.0","11,000.0",-7.50%,कमी ग्रिड व्होल्टेज स्टेप,,,,,,,,,,,,,,,,,,,,,,,
+12,P-R,C-3,"30,112.5","11,000.0",-8.75%,कमी ग्रिड व्होल्टेज स्टेप,,,,,,,,,,,,,,,,,,,,,,,
+13,P-R,C-4,"29,700.0","11,000.0",-10.00%,कमी ग्रिड व्होल्टेज स्टेप,,,,,,,,,,,,,,,,,,,,,,,
+14,P-R,C-5,"29,287.5","11,000.0",-11.25%,अति-कमी व्होल्टेज बूस्ट,,,,,,,,,,,,,,,,,,,,,,,
+15,P-R,C-6,"28,875.0","11,000.0",-12.50%,अति-कमी व्होल्टेज बूस्ट,,,,,,,,,,,,,,,,,,,,,,,
+16,P-R,C-7,"28,462.5","11,000.0",-13.75%,अति-कमी व्होल्टेज बूस्ट,,,,,,,,,,,,,,,,,,,,,,,
+17,P-R,C-8,"28,050.0","11,000.0",-15.00%,किमान HV टॅप (कमाल LV बूस्ट),,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+BATTERY CHARGER NAMEPLATE DATA SHEET,,,,,,,,,33/11 KV SARTODI SUBSTATION - VACUUM CIRCUIT BREAKER (VCB) NAMEPLATE DATA,,,,,,,,,,,,,,,,,,,,
+"Technical Analysis & Verification (AMCON POWER INDUSTRIES, TASGAON)",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+Sr. No.,Parameter / तपशील,Value / नोंदवलेले मूल्य,Unit / एकक,Technical Interpretation & Remarks (तांत्रिक विश्लेषण),,,,,Sr. No.,फीडरचे नाव/बे क्रमांक ,Equipment Type,Make,Model / Type,Serial Number,Rated Voltage (kV),Rated Current (A),Rated Frequency (Hz),No. of Poles,Breaking Capacity (kA),"Making Capacity (kA, pk)",Short Time Current,DC Component (%),Shunt Trip Coil (V DC),Closing Coil (V DC),Insulation Level,Capacitor Switching Cap.,Total Weight (kg),Year of Mfg.,Operating Sequence
+1,Equipment Type (उपकरणाचा प्रकार),Battery Charger,-,सबस्टेशन बॅटरी बँक चार्ज करण्यासाठी वापरले जाणारे चार्जर,,,,,1,Power transformer no. 1 H.V. SIDE (१९९),Vacuum Circuit Breaker (VCB),SHREEM ELECTRIC LIMITED,SHROD - 36,SRA - 671-14,33 kV,1600 A,50 Hz,3,26.3 kA,"66 kA,pk",26.3 kA for 3 sec,50%,30 V DC,30 V DC,70 kV / 170 kVp,22 MVAr,700 kg,2014,O - 0.3 Sec - CO - 3 min - CO
+2,Operating Mode (ऑपरेटिंग पद्धत),Float cum Boost,-,सामान्य फ्लोट चार्जिंग आणि त्वरित बूस्ट चार्जिंग दोन्ही मोड उपलब्ध,,,,,2,Power transformer no. 2 H.V. SIDE,Vacuum Circuit Breaker (VCB),SHREEM ELECTRIC LIMITED,SHROD - 36,SRA - 670 - 14,33 kv,1600 A,50 Hz,3,26.3 kA,"66 kA,pk",26.3 kA for 3 sec,50%,30 V DC,30 V DC,70 kV / 170 kVp,22 MVAr,700 kg,2014,O - 0.3 Sec - CO - 3 min - CO
+3,Manufacturer (निर्माता),AMCON Power Industries,-,"Tasgaon (तासगाव), Maharashtra",,,,,3,Power transformer no. 1 L.V. SIDE,Vacuum Circuit Breaker (VCB),SHREEM ELECTRIC LIMITED,SHROD - 12,SRA - 2553-14,12 kv,800 A,50 Hz,3,20 kA,"50 kA,pk",20 kA for 3 sec,50%,30 V DC,30 V DC,28 kv / 75 kVp,8 MVAr,450 kg,2014,O - 0.3 Sec - CO - 3 min - CO
+4,Serial Number (अनुक्रमांक),14/1463,-,युनिट ओळख / मॅन्युफॅक्चरिंग सिरीयल नंबर,,,,,4,Power transformer no. 2 L.V. SIDE,Vacuum Circuit Breaker (VCB),SHREEM ELECTRIC LIMITED,SHROD - 12,SRA - 2544 - 14,12 kv,800 A,50 Hz,3,20 kA,"50 kA,pk",20 kA for 3 sec,50%,30 V DC,30 V DC,28 kv / 75 kVp,8 MVAr,450 kg,2014,O - 0.3 Sec - CO - 3 min - CO
+5,Input Supply Voltage (इनपुट व्होल्टेज),240 V,Volts (V),Single Phase AC Mains Supply (1-Phase),,,,,5,11 kv pargaon feeder,Vacuum Circuit Breaker (VCB),SHREEM ELECTRIC LIMITED,SHROD - 12,SRA - 2557-14,12 kv,800 A,50 Hz,3,20 kA,"50 kA,pk",20 kA for 3 sec,50%,30 V DC,30 V DC,28 kv / 75 kVp,8 MVAr,450 kg,2014,O - 0.3 Sec - CO - 3 min - CO
+6,Supply Phase (फेज),Single Phase (1-Ph),Phase,सिंगल फेज एसी सप्लाय,,,,,6,Spare Bay,Vacuum Circuit Breaker (VCB),SHREEM ELECTRIC LIMITED,SHROD - 12,SRA - 2524 - 14,12 kv,800 A,50 Hz,3,20 kA,"50 kA,pk",20 kA for 3 sec,50%,30 V DC,30 V DC,28 kv / 75 kVp,8 MVAr,450 kg,2014,O - 0.3 Sec - CO - 3 min - CO
+7,Input Frequency / Cycles (फ्रिक्वेन्सी),50,Hz,भारतीय मानक ऑपरेटिंग फ्रिक्वेन्सी (50 Hz),,,,,7,11 kv Navghar feeder,Vacuum Circuit Breaker (VCB),SHREEM ELECTRIC LIMITED,SHROD - 12,SRA - 2525-14,12 kv,800 A,50 Hz,3,20 kA,"50 kA,pk",20 kA for 3 sec,50%,30 V DC,30 V DC,28 kv / 75 kVp,8 MVAr,450 kg,2014,O - 0.3 Sec - CO - 3 min - CO
+8,Output DC Voltage (आउटपुट व्होल्टेज),30 V & 42 V,Volts DC,फ्लोट व्होल्टेज (30V) आणि बूस्ट चार्जिंग व्होल्टेज (42V),,,,,8,11 kv DFCCIL RAILWAY Express feeder,Vacuum Circuit Breaker (VCB),STELMEC LIMITED,SPCV12-VC32,SLI22124883,12 kv,1250 A,50 Hz,3,25 kA,"50 kA,pk",25 kA for 3 sec,50%,30 V DC,30 V DC,12/28 kv / 75 kVp,8 MVAr,275 kg,2022,O - 0.3 Sec - CO - 3 min - CO
+9,Output Current (आउटपुट करंट),10 A,Amperes (A),चार्जिंग करंट क्षमता (C + 10A / 10A रेटिंग),,,,,9,11 kv Saphala feeder,Vacuum Circuit Breaker (VCB),SHREEM ELECTRIC LIMITED,SHROD - 12,SRA - 2521-14,12 kv,800 A,50 Hz,3,20 kA,"50 kA,pk",20 kA for 3 sec,50%,30 V DC,30 V DC,28 kv / 75 kVp,8 MVAr,450 kg,2014,O - 0.3 Sec - CO - 3 min - CO
+10,Ambient Temperature (परिसर तापमान मर्यादा),50,°C,कमाल ऑपरेटिंग सभोवतालचे तापमान (Max Ambient Temp),,,,,10,Spare Bay,Vacuum Circuit Breaker (VCB),SHREEM ELECTRIC LIMITED,SHROD - 12,SRA - 2556 - 14,12 kv,800 A,50 Hz,3,20 kA,"50 kA,pk",20 kA for 3 sec,50%,30 V DC,30 V DC,28 kv / 75 kVp,8 MVAr,450 kg,2014,O - 0.3 Sec - CO - 3 min - CO
+,,,,,,,,,11,Capacitor Bank no.1,Vacuum Circuit Breaker (VCB),SHREEM ELECTRIC LIMITED,SHROD - 12/26,SRA - 1224 -12,12 kv,800 A,50 Hz,3,20 kA,"50 kA,pk",20 kA for 3 sec,50%,30 V DC,30 V DC,28 kv / 75 kVp,8 MVAr,450 kg,2014,O - 0.3 Sec - CO - 3 min - CO
+महत्त्वाचे तांत्रिक निरीक्षण (Technical Summary & Notes):,,,,,,,,,12,Capacitor Bank no.2,Vacuum Circuit Breaker (VCB),SHREEM ELECTRIC LIMITED,SHROD - 12/26,SRA - 1229-14,12 kv,800A,50 Hz,3,20 kA,"50 kA,pk",20 kA for 3 sec,50%,30 V DC,30 V DC,28 kv / 75 kVp,8 MVAr,450 kg,2014,O - 0.3 Sec - CO - 3 min - CO
+"• Float cum Boost मोड: नॉर्मल ऑपरेशन्समध्ये बॅटरी ट्रिकल/फ्लोट व्होल्टेज (उदा. 30V) वर सतत चार्ज ठेवली जाते, तर बॅटरी डिस्चार्ज झाल्यानंतर जलद चार्जिंगसाठी बूस्ट व्होल्टेज (उदा. 42V) वापरले जाते.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+"• इनपुट स्त्रोत: 240V, 50 Hz सिंगल फेज AC इनपुट वर चालणारे हे चार्जर आहे, जे कंट्रोल पॅनल / स्विचगियर डीसी कंट्रोल सप्लायसाठी वापरले जाते.",,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+• कमाल तापमान (50°C): हे उपकरण उष्ण तापमानातही (सबस्टेशन बॅटरी रूममध्ये) सुरळीत काम करण्यासाठी डिझाइन केलेले आहे.,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+प्रोटेक्शन रिले तपशील आणि टेस्टिंग रेकॉर्ड (Protection Relays & Testing Record),,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,,,,,,,,,,,,
+अ.क्र.,रिले आयडी (Relay ID),संबंधित पॅनल (Panel Tag),प्रोटेक्शन प्रकार (Protection Type),मेक व मॉडेल (Make & Model),सिरियल क्रमांक (serial no.),TMS / वेळ सेटिंग,अंतिम टेस्टिंग तारीख,टेस्ट रिझल्ट (Result),सध्याची स्थिती (Status),,,,,,,,,,,,,,,,,,,,
+1,RLY-33-01-01,C&R PANEL 1,Numerical Over Current (OC) / Earth Fault (EF) Protection Relay,AASHIDA. ADR241A,25E241A0518,0.15 s,12-02-2026,पास (Passed),नॉर्मल (Healthy),,,,,,,,,,,,,,,,,,,,
+2,RLY-33-01-02,C&R PANEL 1,AUXILIARY RELAY,JVS.  JRV161,12-4187/23,Instant,12-02-2026,पास (Passed),नॉर्मल (Healthy),,,,,,,,,,,,,,,,,,,,
+3,RLY-33-01-03,C&R PANEL 1,AUXILIARY RELAY,JVS.  JRV161,12-4187/14,0.15 s,14-02-2026,पास (Passed),नॉर्मल (Healthy),,,,,,,,,,,,,,,,,,,,
+4,RLY-33-01-04,C&R PANEL 1,AUXILIARY RELAY,JVS.  JRV161,12-4187/17,Instant,14-02-2026,पास (Passed),नॉर्मल (Healthy),,,,,,,,,,,,,,,,,,,,
+5,RLY-33-01-05,C&R PANEL 1,MASTER RELAY,JVS.  JRV181,N.A.,0.20 s,18-03-2026,पास (Passed),नॉर्मल (Healthy),,,,,,,,,,,,,,,,,,,,
+6,RLY-33-02-01,C&R PANEL 2,Numerical Over Current (OC) / Earth Fault (EF) Protection Relay,AASHIDA. ADR141A,21C141A0234,0.20 s,18-03-2026,पास (Passed),नॉर्मल (Healthy),,,,,,,,,,,,,,,,,,,,
+7,RLY-33-02-02,C&R PANEL 2,AUXILIARY RELAY,JVS.  JRV161,13-3668/62,0.25 s,22-03-2026,पास (Passed),नॉर्मल (Healthy),,,,,,,,,,,,,,,,,,,,
+8,RLY-33-02-03,C&R PANEL 2,AUXILIARY RELAY,JVS.  JRV161,13-3668/64,0.15 s,05-04-2026,पास (Passed),नॉर्मल (Healthy),,,,,,,,,,,,,,,,,,,,
+9,RLY-33-02-04,C&R PANEL 2,AUXILIARY RELAY,JVS.  JRV161,13-3668/61,0.15 s,05-04-2026,पास (Passed),नॉर्मल (Healthy),,,,,,,,,,,,,,,,,,,,
+10,RLY-33-02-05,C&R PANEL 2,MASTER RELAY,JVS.  JRV181,14-0377/12,0.10 s,10-05-2026,पास (Passed),नॉर्मल (Healthy),,,,,,,,,,,,,,,,,,,,
+11,RLY-CAP-01-01,C&R PANEL CAPACITOR BANK 1,AC Under & Over Voltage Relay,AVANA.  NPV122,N.A.,0.30 s,15-05-2026,पुनर्तपासणी (Retest),तपासणी आवश्यक,,,,,,,,,,,,,,,,,,,,
+12,RLY-CAP-01-02,C&R PANEL CAPACITOR BANK 1,MASTER RELAY,AVANA,N.A.,Instant,12-02-2026,पास (Passed),नॉर्मल (Healthy),,,,,,,,,,,,,,,,,,,,
+13,RLY-CAP-02-01,C&R PANEL CAPACITOR BANK 2,AC Under & Over Voltage Relay,AVANA.  NPV122,N.A.,12,,,,,,,,,,,,,,,,,,,,,,,
+14,RLY-CAP-02-02,C&R PANEL CAPACITOR BANK 2,Unbalanced Current Relay,AVANA.  NPA122U,N.A.,,,,,,,,,,,,,,,,,,,,,,,,
+15,RLY-CAP-02-03,C&R PANEL CAPACITOR BANK 2,MASTER RELAY,AVANA,N.A.,,,,,,,,,,,,,,,,,,,,,,,,
+16,RLY-LV-11-01-01,L.V. 1 REMOTE PANEL,Numerical Over Current (OC) / Earth Fault (EF) Protection Relay,AASHIDA. ADR141A,21F141A0004,,,,,,,,,,,,,,,,,,,,,,,,
+17,RLY-LV-11-02-02,L.V.1 REMOTE PANEL,MASTER RELAY,AASHIDA. AVAJH13,10LJH566,,,,,,,,,,,,,,,,,,,,,,,,
+18,RLY-LV-11-02-01,L.V. 2 REMOTE PANEL ,Numerical Over Current (OC) / Earth Fault (EF) Protection Relay,AASHIDA. ADR141A,21F141A0010,,,,,,,,,,,,,,,,,,,,,,,,
+19,RLY-LV-11-02-02,L.V.2 REMOTE PANEL ,MASTER RELAY,JVS. JRV181,133668127,,,,,,,,,,,,,,,,,,,,,,,,
+20,RLY-201-11-01,PARGAON REMOTE PANEL,Numerical Over Current (OC) / Earth Fault (EF) Protection Relay,AASHIDA. ADR141A,21C141A0231,,,,,,,,,,,,,,,,,,,,,,,,
+21,RLY-201-11-02,PARGAON REMOTE PANEL ,MASTER RELAY,AASHIDA. AVAJH13,21IJH130148,,,,,,,,,,,,,,,,,,,,,,,,
+22,RLY-202-11-01,SPARE FEEDER,Numerical Over Current (OC) / Earth Fault (EF) Protection Relay,AASHIDA.  ADR241A,10A1B053,,,,,,,,,,,,,,,,,,,,,,,,
+23,RLY-202-11-02,SPARE FEEDER,MASTER RELAY,JVS.  JRV181,133668140,,,,,,,,,,,,,,,,,,,,,,,,
+24,RLY-203-11-01,NAVGHAR REMOTE PANEL ,Numerical Over Current (OC) / Earth Fault (EF) Protection Relay,AASHIDA.  ADR241A,,,,,,,,,,,,,,,,,,,,,,,,,
+25,RLY-203-11-02,NAVGHAR REMOTE PANEL ,MASTER RELAY,JVS. JRV181,133668138,,,,,,,,,,,,,,,,,,,,,,,,
+26,RLY-204-11-01,DFCCIL RAILWAY REMOTE PANEL,Numerical Over Current (OC) / Earth Fault (EF) Protection Relay,STELMEC. SLR140C,14C19101044,,,,,,,,,,,,,,,,,,,,,,,,
+27,RLY-204-11-02,DFCCIL RAILWAY REMOTE PANEL,MASTER RELAY,STELMEC. SLRJH13,JH22100026,,,,,,,,,,,,,,,,,,,,,,,,
+28,RLY-205-11-01,SAPHALA REMOTE PANEL ,Numerical Over Current (OC) / Earth Fault (EF) Protection Relay,AASHIDA. ADR141A,21F141A0034,,,,,,,,,,,,,,,,,,,,,,,,
+29,RLY-205-11-02,SAPHALA REMOTE PANEL ,MASTER RELAY,JVS. JRV181,133668122,,,,,,,,,,,,,,,,,,,,,,,,
+30,RLY-206-11-01,SPARE FEEDER,Numerical Over Current (OC) / Earth Fault (EF) Protection Relay,NOT AVAILABLE ,NOT AVAILABLE ,,,,,,,,,,,,,,,,,,,,,,,,
+31,RLY-206-11-02,SPARE FEEDER,MASTER RELAY,JVS. JRV181,1333668115,,,,,,,,,,,,,,,,,,,,,,,,
+31,,,,,,,,,,,,,,,,,,,,,,,,,,,,,

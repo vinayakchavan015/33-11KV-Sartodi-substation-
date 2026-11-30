@@ -1,0 +1,426 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  body {
+    font-family: 'Mukta', system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans Devanagari', sans-serif;
+    line-height: 1.45;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.sld-node {
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+.sld-node:hover {
+  opacity: 0.86;
+}
+
+/* ===== Module 10: Daily Loss Calculation ===== */
+.dl-n {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+#view-dlosses td.dl-n {
+  text-align: right;
+  white-space: nowrap;
+}
+#view-dlosses td {
+  white-space: nowrap;
+}
+#view-dlosses td.dl-inp {
+  padding: 0;
+  min-width: 112px;
+}
+.dl-in {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 8px 10px;
+  text-align: right;
+  font-size: 13px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.dl-in:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+  background: rgba(37, 99, 235, 0.08);
+}
+.dl-in:disabled {
+  cursor: default;
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+}
+.dl-neg {
+  color: #dc2626;
+}
+.dark .dl-neg {
+  color: #f87171;
+}
+
+/* ===== Modules 11-12: Official MSEDCL Monthly Printable Tables ===== */
+.mm-page {
+  background: #ffffff;
+  color: #000000;
+  padding: 14px;
+  margin-bottom: 18px;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  overflow-x: auto;
+}
+.mm-page table.mm,
+.mm-page table.mm th,
+.mm-page table.mm td {
+  color: #000000;
+}
+table.mm {
+  border-collapse: collapse;
+  width: 100%;
+  font-size: 13px;
+}
+table.mm th,
+table.mm td {
+  border: 1.5px solid #000000;
+  padding: 5px 7px;
+  text-align: center;
+  font-weight: 700;
+  background: transparent;
+  white-space: nowrap;
+  vertical-align: middle;
+}
+table.mm tr:last-child td {
+  border-bottom: 1.5px solid #000000;
+}
+.mm .c-cy { background: #00ffff !important; }
+.mm .c-ye { background: #ffff00 !important; }
+.mm .c-or { background: #ff9900 !important; }
+.mm .c-gr { background: #00ff00 !important; }
+.mm .c-pk { background: #f4cccc !important; }
+.mm .c-bl { background: #c9daf8 !important; }
+.mm .c-gy { background: #d9d9d9 !important; }
+.mm .c-hd { background: #d9e2ec !important; }
+.mm .c-gn { background: #93c47d !important; }
+.mm .c-sb { background: #6fa8dc !important; }
+.mm .c-mg { background: #ff00ff !important; }
+.mm .c-db { background: #3d85c6 !important; }
+.mm .c-dkg { background: #999999 !important; }
+.mm .c-wh { background: #ffffff !important; }
+.mm .t-big { font-size: 24px; font-style: italic; font-weight: 800; }
+.mm .t-mid { font-size: 18px; font-weight: 800; }
+.mm .t-red { color: #e60000 !important; font-weight: 800; }
+.mm .t-blue { color: #3c78d8 !important; font-weight: 800; }
+.mm .l { text-align: left; }
+.mm.loss-sheet-tbl th,
+.mm.loss-sheet-tbl td {
+  font-size: 11.5px;
+  padding: 5px 6px;
+}
+.mm.sm th,
+.mm.sm td {
+  font-size: 9.5px;
+  padding: 2px 3px;
+}
+
+.mm-in {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 8px 10px;
+  font-size: 13px;
+  font-weight: 700;
+  min-width: 90px;
+  font-variant-numeric: tabular-nums;
+}
+.mm-in:focus {
+  outline: 2px solid #2563eb;
+  outline-offset: -2px;
+  background: rgba(37, 99, 235, 0.08);
+}
+.mm-in:disabled {
+  opacity: 1;
+  -webkit-text-fill-color: currentColor;
+}
+td.mm-cell {
+  padding: 0 !important;
+}
+
+/* ===== 3-Mode Print Isolation matching index_1.html ===== */
+@media print {
+  @page {
+    size: A4 landscape;
+    margin: 10mm;
+  }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Block browser Ctrl+P / Save as PDF for members without Admin PDF permission */
+  body.pdf-locked #root {
+    display: none !important;
+  }
+  body.pdf-locked::after {
+    content: "PDF डाउनलोड व प्रिंट करण्यासाठी ॲडमिनची परवानगी आवश्यक आहे. कृपया Google लॉगिन करून ॲडमिनकडून परवानगी घ्या.";
+    display: block;
+    padding: 40px 24px;
+    margin: 40px auto;
+    max-width: 640px;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 800;
+    color: #991b1b;
+    border: 2px solid #dc2626;
+    border-radius: 12px;
+  }
+
+  .no-print,
+  header {
+    display: none !important;
+  }
+
+  main {
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  /* Default print mode: Module 9 Monthly A4 PDF (#pdfPrintArea) */
+  #pdfPrintArea {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  #pdfPrintArea table,
+  #pdfPrintArea th,
+  #pdfPrintArea td {
+    border: 1px solid #334155 !important;
+    color: #000000 !important;
+    background: #ffffff !important;
+    font-size: 10.5px !important;
+    padding: 5px 7px !important;
+  }
+
+  /* Mode 2: Module 10 Daily / Monthly Loss Print (body.print-dl) */
+  body.print-dl #view-pdf,
+  body.print-dl #view-mmreport {
+    display: none !important;
+  }
+  body.print-dl #view-dlosses {
+    display: block !important;
+  }
+  body.print-dl #view-dlosses .dl-print-card {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+  }
+  body.print-dl #view-dlosses .dl-print-card:not(.dl-official-print-card) * {
+    color: #000000 !important;
+    background: #ffffff !important;
+    -webkit-text-fill-color: #000000 !important;
+  }
+  body.print-dl #view-dlosses .dl-print-card:not(.dl-official-print-card) table,
+  body.print-dl #view-dlosses .dl-print-card:not(.dl-official-print-card) th,
+  body.print-dl #view-dlosses .dl-print-card:not(.dl-official-print-card) td {
+    border: 1px solid #334155 !important;
+    font-size: 10.5px !important;
+    padding: 4px 6px !important;
+  }
+  body.print-dl #view-dlosses .dl-official-print-card,
+  body.print-dl #view-dlosses .dl-official-print-card * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.print-dl #view-dlosses .dl-official-print-card table.mm th,
+  body.print-dl #view-dlosses .dl-official-print-card table.mm td {
+    font-size: 10.5px !important;
+    padding: 5px 5px !important;
+    border: 1.5px solid #000000 !important;
+  }
+  body.print-dl #view-dlosses .dl-in {
+    padding: 0 !important;
+    border: none !important;
+  }
+  body.print-dl #view-dlosses .dl-table-wrap,
+  body.print-dl #view-dlosses .official-loss-sheet {
+    border: none !important;
+    overflow: visible !important;
+  }
+
+  /* Mode 3: Module 11 Official 7-Sheet MSEDCL PDF Pack (body.print-mm) */
+  body.print-mm #view-pdf,
+  body.print-mm #view-dlosses,
+  body.print-mm #mmDayWrap {
+    display: none !important;
+  }
+  body.print-mm #view-mmreport,
+  body.print-mm #mmRepWrap {
+    display: block !important;
+  }
+  body.print-mm .mm-page {
+    border: none !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    overflow: visible !important;
+    page-break-after: always;
+    break-after: page;
+  }
+  body.print-mm .mm-page:last-child {
+    page-break-after: auto;
+    break-after: auto;
+  }
+  body.print-mm .mm-page,
+  body.print-mm .mm-page * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.print-mm table.mm th,
+  body.print-mm table.mm td {
+    font-size: 11.5px !important;
+    padding: 4px 6px !important;
+    border: 1.5px solid #000000 !important;
+  }
+  body.print-mm table.mm.sm th,
+  body.print-mm table.mm.sm td {
+    font-size: 8.5px !important;
+    padding: 4px 2px !important;
+  }
+
+  /* Mode 4: Single Line Diagram PDF (body.print-sld) */
+  body.print-sld #view-sld,
+  body.print-sld #sldWrapper {
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    overflow: visible !important;
+  }
+  body.print-sld #sldCanvasWrap {
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    background: #070d19 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.print-sld #sldZoomInner {
+    width: 100% !important;
+    height: auto !important;
+  }
+  body.print-sld #sldSvg {
+    width: 100% !important;
+    min-width: 0 !important;
+    height: auto !important;
+    max-height: 158mm !important;
+    border-radius: 4px !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.print-sld #sldSvg * {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.print-sld .print-only-block {
+    display: block !important;
+  }
+  body.print-sld .print-only-flex {
+    display: flex !important;
+  }
+
+  /* Mode 5: Financial Year (April–March) Analytics PDF (body.print-analytics) */
+  body.print-analytics #view-analytics .analytics-non-fy {
+    display: none !important;
+  }
+  body.print-analytics #fyAnalyticsPrintArea {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  body.print-analytics #fyAnalyticsPrintArea * {
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.print-analytics #fyAnalyticsPrintArea table,
+  body.print-analytics #fyAnalyticsPrintArea th,
+  body.print-analytics #fyAnalyticsPrintArea td {
+    border: 1px solid #334155 !important;
+    font-size: 10px !important;
+    padding: 4px 6px !important;
+  }
+  body.print-analytics .print-only-block {
+    display: block !important;
+  }
+  body.print-analytics .print-only-flex {
+    display: flex !important;
+  }
+
+  /* Mode 6: Daily Tripping & Breakdown Register PDF (body.print-trip) */
+  body.print-trip #tripPrintArea {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  body.print-trip #tripPrintArea * {
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+  body.print-trip #tripPrintArea table,
+  body.print-trip #tripPrintArea th,
+  body.print-trip #tripPrintArea td {
+    border: 1px solid #334155 !important;
+    font-size: 10px !important;
+    padding: 4px 6px !important;
+  }
+  body.print-trip .print-only-block {
+    display: block !important;
+  }
+  body.print-trip .print-only-flex {
+    display: flex !important;
+  }
+
+  /* Mode 7: Battery Bank 5x3 (15 Cells) Register PDF (body.print-bat) */
+  body.print-bat #batteryPrintArea {
+    border: none !important;
+    box-shadow: none !important;
+    padding: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+  body.print-bat #batteryPrintArea * {
+    color: #000000 !important;
+    background: #ffffff !important;
+  }
+  body.print-bat #batteryPrintArea table,
+  body.print-bat #batteryPrintArea th,
+  body.print-bat #batteryPrintArea td {
+    border: 1px solid #334155 !important;
+    font-size: 10px !important;
+    padding: 4px 6px !important;
+  }
+  body.print-bat .print-only-block {
+    display: block !important;
+  }
+  body.print-bat .print-only-flex {
+    display: flex !important;
+  }
+}
+
+.print-only-block,
+.print-only-flex {
+  display: none;
+}

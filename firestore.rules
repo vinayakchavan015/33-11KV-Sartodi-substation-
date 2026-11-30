@@ -1,0 +1,351 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ==================== PILLAR 0: GLOBAL SAFETY NET ====================
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // ==================== PHASE 3: GLOBAL PRIMITIVES ====================
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(uid) {
+      return isVerified() && request.auth.uid == uid;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isBootstrappedAdmin() {
+      return isVerified() && request.auth.token.email == 'vinayak.chavan015@gmail.com';
+    }
+
+    function isAdmin() {
+      return isBootstrappedAdmin() || (
+        isVerified() && exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    // ==================== PILLAR 1: MASTER GATE HELPERS ====================
+    function memberPath(substationId, uid) {
+      return /databases/$(database)/documents/substations/$(substationId)/members/$(uid);
+    }
+
+    function isSubstationMember(substationId) {
+      return isVerified() &&
+        exists(memberPath(substationId, request.auth.uid)) &&
+        get(memberPath(substationId, request.auth.uid)).data.active == true;
+    }
+
+    function isSubstationAdmin(substationId) {
+      return isAdmin() || (
+        isSubstationMember(substationId) &&
+        get(memberPath(substationId, request.auth.uid)).data.role == 'admin'
+      );
+    }
+
+    function isSubstationOperator(substationId) {
+      return isSubstationMember(substationId) &&
+        get(memberPath(substationId, request.auth.uid)).data.role in ['admin', 'operator'];
+    }
+
+    // ==================== PILLAR 2: VALIDATION BLUEPRINTS ====================
+    function isValidUserPublic(data, userId) {
+      return data.keys().hasAll(['uid', 'displayName', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'displayName', 'createdAt', 'updatedAt']) &&
+        data.uid is string && data.uid == userId && isValidId(data.uid) &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidUserPrivate(data, userId) {
+      return data.keys().hasAll(['uid', 'email', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'email', 'createdAt', 'updatedAt']) &&
+        data.uid is string && data.uid == userId && isValidId(data.uid) &&
+        data.email is string && data.email.size() >= 3 && data.email.size() <= 200 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMembershipIndex(data, userId, substationId) {
+      return data.keys().hasAll(['uid', 'substationId', 'substationName', 'substationCode', 'role', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'substationId', 'substationName', 'substationCode', 'role', 'createdAt', 'updatedAt']) &&
+        data.uid is string && data.uid == userId && isValidId(data.uid) &&
+        data.substationId is string && data.substationId == substationId && isValidId(data.substationId) &&
+        data.substationName is string && data.substationName.size() >= 1 && data.substationName.size() <= 160 &&
+        data.substationCode is string && data.substationCode.size() >= 1 && data.substationCode.size() <= 32 &&
+        data.role is string && data.role in ['admin', 'operator', 'viewer'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAdminDoc(data, userId) {
+      return data.keys().hasAll(['uid', 'grantedBy', 'createdAt']) &&
+        data.keys().hasOnly(['uid', 'grantedBy', 'createdAt']) &&
+        data.uid is string && data.uid == userId && isValidId(data.uid) &&
+        data.grantedBy is string && data.grantedBy == request.auth.uid && isValidId(data.grantedBy) &&
+        data.createdAt is timestamp;
+    }
+
+    function isValidSwitches(sw) {
+      return sw is map &&
+        sw.keys().hasAll(['goCouplerClosed', 'pt33GodClosed', 'capLeftOn', 'capRightOn', 'byp_205_206', 'byp_204_205', 'byp_202_203', 'byp_201_202']) &&
+        sw.keys().hasOnly(['goCouplerClosed', 'pt33GodClosed', 'capLeftOn', 'capRightOn', 'byp_205_206', 'byp_204_205', 'byp_202_203', 'byp_201_202']) &&
+        sw.goCouplerClosed is bool &&
+        sw.pt33GodClosed is bool &&
+        sw.capLeftOn is bool &&
+        sw.capRightOn is bool &&
+        sw.byp_205_206 is bool &&
+        sw.byp_204_205 is bool &&
+        sw.byp_202_203 is bool &&
+        sw.byp_201_202 is bool;
+    }
+
+    function isValidSubstation(data, substationId) {
+      return data.keys().hasAll(['id', 'name', 'code', 'division', 'ownerUid', 'switches', 'lossMf', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['id', 'name', 'code', 'division', 'ownerUid', 'switches', 'lossMf', 'createdAt', 'updatedAt']) &&
+        data.id is string && data.id == substationId && isValidId(data.id) &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 160 &&
+        data.code is string && data.code.size() >= 1 && data.code.size() <= 32 &&
+        data.division is string && data.division.size() >= 1 && data.division.size() <= 200 &&
+        data.ownerUid is string && isValidId(data.ownerUid) &&
+        isValidSwitches(data.switches) &&
+        data.lossMf is map && data.lossMf.size() <= 20 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidMemberDoc(data, substationId, memberUid) {
+      return data.keys().hasAll(['uid', 'substationId', 'displayName', 'role', 'active', 'addedBy', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'substationId', 'displayName', 'role', 'active', 'canDownloadPdf', 'addedBy', 'createdAt', 'updatedAt']) &&
+        data.uid is string && data.uid == memberUid && isValidId(data.uid) &&
+        data.substationId is string && data.substationId == substationId && isValidId(data.substationId) &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.role is string && data.role in ['admin', 'operator', 'viewer'] &&
+        data.active is bool &&
+        (!('canDownloadPdf' in data) || data.canDownloadPdf is bool) &&
+        data.addedBy is string && isValidId(data.addedBy) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isValidAccessRequest(data, substationId, reqUid) {
+      return data.keys().hasAll(['uid', 'substationId', 'displayName', 'requestedRole', 'status', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['uid', 'substationId', 'displayName', 'requestedRole', 'status', 'createdAt', 'updatedAt']) &&
+        data.uid is string && data.uid == reqUid && isValidId(data.uid) &&
+        data.substationId is string && data.substationId == substationId && isValidId(data.substationId) &&
+        data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 120 &&
+        data.requestedRole is string && data.requestedRole in ['operator', 'viewer'] &&
+        data.status is string && data.status in ['pending', 'approved', 'rejected'] &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    function isAllowedRecordKey(k) {
+      return k in ['nameplates', 'analytics', 'profile', 'trips', 'energy', 'loads', 'battery', 'io', 'handovers', 'faults', 'dailyLosses', 'minmax'];
+    }
+
+    function isOperatorWritableRecordKey(k) {
+      return k in ['trips', 'energy', 'loads', 'battery', 'io', 'handovers', 'faults', 'dailyLosses', 'minmax'];
+    }
+
+    function isValidRecordModule(data, substationId, recordKey) {
+      return data.keys().hasAll(['substationId', 'recordKey', 'updatedBy', 'createdAt', 'updatedAt']) &&
+        data.keys().hasOnly(['substationId', 'recordKey', 'updatedBy', 'items', 'dataMap', 'createdAt', 'updatedAt']) &&
+        data.substationId is string && data.substationId == substationId && isValidId(data.substationId) &&
+        data.recordKey is string && data.recordKey == recordKey && isAllowedRecordKey(data.recordKey) &&
+        data.updatedBy is string && data.updatedBy == request.auth.uid && isValidId(data.updatedBy) &&
+        (!('items' in data) || (data.items is list && data.items.size() <= 1000 && (data.items.size() == 0 || data.items[0] is map))) &&
+        (!('dataMap' in data) || (data.dataMap is map && data.dataMap.size() <= 1000)) &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // ==================== COLLECTION RULES ====================
+
+    // 1. Users (Public-safe profile) + Private PII + Membership Index
+    match /users/{userId} {
+      allow get: if isVerified() && isValidId(userId) && (isOwner(userId) || isAdmin());
+      allow create: if isVerified() && isValidId(userId) &&
+        isValidUserPublic(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isOwner(userId);
+      allow update: if isVerified() && isValidId(userId) &&
+        isValidUserPublic(incoming(), userId) &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().uid == existing().uid &&
+        incoming().updatedAt == request.time &&
+        (isAdmin() || (
+          isOwner(userId) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'updatedAt'])
+        ));
+      allow delete: if isVerified() && isValidId(userId) && isAdmin();
+
+      match /private/{docId} {
+        allow get: if isVerified() && isValidId(userId) && docId == 'info' && (isOwner(userId) || isAdmin());
+        allow create: if isVerified() && isValidId(userId) && docId == 'info' &&
+          isValidUserPrivate(incoming(), userId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          isOwner(userId);
+        allow update: if isVerified() && isValidId(userId) && docId == 'info' &&
+          isValidUserPrivate(incoming(), userId) &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().uid == existing().uid &&
+          incoming().updatedAt == request.time &&
+          (isAdmin() || (
+            isOwner(userId) &&
+            incoming().diff(existing()).affectedKeys().hasOnly(['email', 'updatedAt'])
+          ));
+        allow delete: if isVerified() && isValidId(userId) && docId == 'info' && isAdmin();
+      }
+
+      match /memberships/{substationId} {
+        allow get: if isVerified() && isValidId(userId) && isValidId(substationId) && (isOwner(userId) || isAdmin());
+        allow list: if isVerified() && (resource.data.uid == request.auth.uid || isBootstrappedAdmin());
+        allow create: if isVerified() && isValidId(userId) && isValidId(substationId) &&
+          isValidMembershipIndex(incoming(), userId, substationId) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          existsAfter(/databases/$(database)/documents/substations/$(substationId)/members/$(userId)) &&
+          isSubstationAdmin(substationId);
+        allow update: if isVerified() && isValidId(userId) && isValidId(substationId) &&
+          isValidMembershipIndex(incoming(), userId, substationId) &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().uid == existing().uid &&
+          incoming().substationId == existing().substationId &&
+          incoming().updatedAt == request.time &&
+          isSubstationAdmin(substationId) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['role', 'substationName', 'substationCode', 'updatedAt']);
+        allow delete: if isVerified() && isValidId(userId) && isValidId(substationId) && isSubstationAdmin(substationId);
+      }
+    }
+
+    // 2. Trusted Global Admins Registry
+    match /admins/{userId} {
+      allow get: if isVerified() && isValidId(userId) && (isOwner(userId) || isBootstrappedAdmin());
+      allow create: if isVerified() && isValidId(userId) &&
+        isValidAdminDoc(incoming(), userId) &&
+        incoming().createdAt == request.time &&
+        isBootstrappedAdmin();
+      allow delete: if isVerified() && isValidId(userId) && isBootstrappedAdmin();
+    }
+
+    // 3. Substations Master + Members + Access Requests + Synced Records
+    // Non-PII operational substation data supports live Member View (Read-Only get by exact ID).
+    // All writes remain strictly gated to verified Admin / approved Operators.
+    match /substations/{substationId} {
+      allow get: if isValidId(substationId);
+      allow list: if isVerified() && (isBootstrappedAdmin() || resource.data.ownerUid == request.auth.uid);
+      allow create: if isVerified() && isValidId(substationId) &&
+        isValidSubstation(incoming(), substationId) &&
+        incoming().ownerUid == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+      allow update: if isVerified() && isValidId(substationId) &&
+        isValidSubstation(incoming(), substationId) &&
+        incoming().id == existing().id &&
+        incoming().ownerUid == existing().ownerUid &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          isAdmin() ||
+          (isSubstationAdmin(substationId) && incoming().diff(existing()).affectedKeys().hasOnly(['name', 'code', 'division', 'switches', 'lossMf', 'updatedAt'])) ||
+          (isSubstationOperator(substationId) && incoming().diff(existing()).affectedKeys().hasOnly(['switches', 'lossMf', 'updatedAt']))
+        );
+      allow delete: if isVerified() && isValidId(substationId) && isAdmin();
+
+      // 3a. Substation Members (Master Gate Roster — strictly authenticated)
+      match /members/{memberUid} {
+        allow get: if isVerified() && isValidId(substationId) && isValidId(memberUid) && (isOwner(memberUid) || isSubstationAdmin(substationId));
+        allow list: if isVerified() && resource.data.substationId == substationId && (isBootstrappedAdmin() || resource.data.addedBy == request.auth.uid || resource.data.uid == request.auth.uid);
+        allow create: if isVerified() && isValidId(substationId) && isValidId(memberUid) &&
+          isValidMemberDoc(incoming(), substationId, memberUid) &&
+          incoming().addedBy == request.auth.uid &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/substations/$(substationId)) &&
+          existsAfter(/databases/$(database)/documents/users/$(memberUid)/memberships/$(substationId)) &&
+          isSubstationAdmin(substationId);
+        allow update: if isVerified() && isValidId(substationId) && isValidId(memberUid) &&
+          isValidMemberDoc(incoming(), substationId, memberUid) &&
+          incoming().uid == existing().uid &&
+          incoming().substationId == existing().substationId &&
+          incoming().addedBy == existing().addedBy &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          isSubstationAdmin(substationId) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['displayName', 'role', 'active', 'canDownloadPdf', 'updatedAt']);
+        allow delete: if isVerified() && isValidId(substationId) && isValidId(memberUid) && isSubstationAdmin(substationId);
+      }
+
+      // 3b. Staff Access Requests (Terminal State Locked — strictly authenticated)
+      match /accessRequests/{reqUid} {
+        allow get: if isVerified() && isValidId(substationId) && isValidId(reqUid) && (isOwner(reqUid) || isSubstationAdmin(substationId));
+        allow list: if isVerified() && resource.data.substationId == substationId && (isBootstrappedAdmin() || resource.data.uid == request.auth.uid);
+        allow create: if isVerified() && isValidId(substationId) && isValidId(reqUid) &&
+          isValidAccessRequest(incoming(), substationId, reqUid) &&
+          incoming().uid == request.auth.uid &&
+          incoming().status == 'pending' &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/substations/$(substationId));
+        allow update: if isVerified() && isValidId(substationId) && isValidId(reqUid) &&
+          isValidAccessRequest(incoming(), substationId, reqUid) &&
+          incoming().uid == existing().uid &&
+          incoming().substationId == existing().substationId &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (existing().status == 'pending' || isSubstationAdmin(substationId)) &&
+          isSubstationAdmin(substationId) &&
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']);
+        allow delete: if isVerified() && isValidId(substationId) && isValidId(reqUid) && (isOwner(reqUid) || isSubstationAdmin(substationId));
+      }
+
+      // 3c. Module-Scoped Real-Time Records (Non-PII technical registers)
+      match /records/{recordKey} {
+        allow get: if isValidId(substationId) && isValidId(recordKey) && isAllowedRecordKey(recordKey);
+        allow create: if isVerified() && isValidId(substationId) && isValidId(recordKey) &&
+          isValidRecordModule(incoming(), substationId, recordKey) &&
+          incoming().createdAt == request.time &&
+          incoming().updatedAt == request.time &&
+          exists(/databases/$(database)/documents/substations/$(substationId)) &&
+          (
+            isSubstationAdmin(substationId) ||
+            (isSubstationOperator(substationId) && isOperatorWritableRecordKey(recordKey))
+          );
+        allow update: if isVerified() && isValidId(substationId) && isValidId(recordKey) &&
+          isValidRecordModule(incoming(), substationId, recordKey) &&
+          incoming().substationId == existing().substationId &&
+          incoming().recordKey == existing().recordKey &&
+          incoming().createdAt == existing().createdAt &&
+          incoming().updatedAt == request.time &&
+          (
+            (isSubstationAdmin(substationId) && incoming().diff(existing()).affectedKeys().hasOnly(['items', 'dataMap', 'updatedBy', 'updatedAt'])) ||
+            (isSubstationOperator(substationId) && isOperatorWritableRecordKey(recordKey) && incoming().diff(existing()).affectedKeys().hasOnly(['items', 'dataMap', 'updatedBy', 'updatedAt']))
+          );
+        allow delete: if isVerified() && isValidId(substationId) && isValidId(recordKey) && isAdmin();
+      }
+    }
+  }
+}
