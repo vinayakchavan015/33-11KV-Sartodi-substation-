@@ -321,6 +321,9 @@ export const SldView: React.FC<SldViewProps> = ({
           <span className="inline-flex items-center gap-1.5">
             <span className="w-3 h-3 rounded-full bg-[#f97316] inline-block" /> G.O.D. / बायपास OFF
           </span>
+          <span className="inline-flex items-center gap-1.5">
+            <span className="w-3 h-3 rounded-full bg-[#c084fc] inline-block" /> 11 kV UG केबल / क्युबिकल
+          </span>
           <span className="text-[#fde047] ml-auto">
             मोबाईलवर डावीकडे-उजवीकडे स्लाईड करा ↔
           </span>
@@ -339,7 +342,7 @@ export const SldView: React.FC<SldViewProps> = ({
                 ? { width: '100%' }
                 : {
                     width: `${Math.round(1580 * zoom)}px`,
-                    height: `${Math.round(980 * zoom)}px`
+                    height: `${Math.round(1146 * zoom)}px`
                   }
             }
             className="mx-auto"
@@ -347,8 +350,8 @@ export const SldView: React.FC<SldViewProps> = ({
             <svg
               id="sldSvg"
               width={zoom === 'fit' ? '100%' : Math.round(1580 * zoom)}
-              height={zoom === 'fit' ? undefined : Math.round(980 * zoom)}
-              viewBox="0 0 1580 980"
+              height={zoom === 'fit' ? undefined : Math.round(1146 * zoom)}
+              viewBox="0 0 1580 1146"
               xmlns="http://www.w3.org/2000/svg"
               className="block select-none max-w-none"
               style={
@@ -357,7 +360,7 @@ export const SldView: React.FC<SldViewProps> = ({
                   : {
                       background: '#070d19',
                       width: `${Math.round(1580 * zoom)}px`,
-                      height: `${Math.round(980 * zoom)}px`,
+                      height: `${Math.round(1146 * zoom)}px`,
                       minWidth: `${Math.round(1580 * zoom)}px`
                     }
               }
@@ -735,6 +738,8 @@ export const SldView: React.FC<SldViewProps> = ({
               {feeders.map((f) => {
                 const col = f.spare ? '#64748b' : blue;
                 const vcbCol = f.spare ? '#475569' : '#059669';
+                const isDfccil = f.bay === '204';
+                const boxY = isDfccil ? 1080 : 960;
                 return (
                   <g
                     key={f.bay}
@@ -745,7 +750,7 @@ export const SldView: React.FC<SldViewProps> = ({
                       x1={f.x}
                       y1="620"
                       x2={f.x}
-                      y2="920"
+                      y2={isDfccil ? 980 : 960}
                       stroke={col}
                       strokeWidth="3"
                       strokeDasharray={f.spare ? '6,4' : undefined}
@@ -778,10 +783,96 @@ export const SldView: React.FC<SldViewProps> = ({
                       200/5
                     </text>
                     <SvgIso x={f.x} y={742} color={col} closed={!f.spare} />
-                    <SvgLa x={f.x} y={880} side="right" label="LA" />
+                    <SvgIso x={f.x} y={876} color={col} closed={!f.spare} label="Line Iso" />
+                    <SvgLa x={f.x} y={918} side="right" label="LA" />
+
+                    {/* 11 kV DFCCIL Express (204): Post-LA Isolator -> 11 kV UG Cable -> 11 kV Metering Cubicle */}
+                    {isDfccil && (
+                      <>
+                        <SvgIso x={f.x} y={958} color={col} closed={true} label="Cable Iso" />
+                        {/* 11 kV Underground Cable with top & bottom cable terminations */}
+                        <polygon
+                          points={`${f.x - 6},980 ${f.x + 6},980 ${f.x},988`}
+                          fill="#c084fc"
+                        />
+                        <line
+                          x1={f.x}
+                          y1="986"
+                          x2={f.x}
+                          y2="1014"
+                          stroke="#c084fc"
+                          strokeWidth="4"
+                          strokeDasharray="5,3"
+                        />
+                        <polygon
+                          points={`${f.x - 6},1020 ${f.x + 6},1020 ${f.x},1012`}
+                          fill="#c084fc"
+                        />
+                        <text
+                          x={f.x + 12}
+                          y="1003"
+                          fill="#d8b4fe"
+                          fontSize="8.8"
+                          fontWeight="800"
+                        >
+                          11kV UG Cable
+                        </text>
+
+                        {/* 11 kV Metering Cubicle */}
+                        <g
+                          className="sld-node"
+                          onClick={(e) => {
+                            e.stopPropagation();
+                            onOpenNameplate('aux', 'm_204');
+                          }}
+                        >
+                          <rect
+                            x={f.x - 78}
+                            y="1020"
+                            width="156"
+                            height="44"
+                            rx="6"
+                            fill="#2e1065"
+                            stroke="#c084fc"
+                            strokeWidth="1.6"
+                          />
+                          <text
+                            x={f.x}
+                            y="1038"
+                            textAnchor="middle"
+                            fill="#f5d0fe"
+                            fontSize="9.3"
+                            fontWeight="800"
+                          >
+                            11 kV Metering Cubicle
+                          </text>
+                          <text
+                            x={f.x}
+                            y="1053"
+                            textAnchor="middle"
+                            fill="#fde047"
+                            fontSize="8.1"
+                            fontWeight="700"
+                          >
+                            CT / PT + Meter (Cable)
+                          </text>
+                        </g>
+
+                        {/* Outgoing line from Metering Cubicle to Feeder Label */}
+                        <line
+                          x1={f.x}
+                          y1="1064"
+                          x2={f.x}
+                          y2="1080"
+                          stroke={col}
+                          strokeWidth="3"
+                        />
+                      </>
+                    )}
+
                     <rect
                       x={f.x - 78}
-                      y="920"
+                      y={boxY}
                       width="156"
                       height="44"
                       rx="7"
@@ -789,10 +880,10 @@ export const SldView: React.FC<SldViewProps> = ({
                       stroke={col}
                       strokeWidth="1.5"
                     />
-                    <text x={f.x} y="938" textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="800">
+                    <text x={f.x} y={boxY + 18} textAnchor="middle" fill="#ffffff" fontSize="9.5" fontWeight="800">
                       {f.title}
                     </text>
-                    <text x={f.x} y="953" textAnchor="middle" fill="#bae6fd" fontSize="8.3" fontWeight="700">
+                    <text x={f.x} y={boxY + 33} textAnchor="middle" fill="#bae6fd" fontSize="8.3" fontWeight="700">
                       {f.sub}
                     </text>
                   </g>
