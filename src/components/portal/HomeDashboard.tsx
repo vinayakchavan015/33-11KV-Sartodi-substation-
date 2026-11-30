@@ -22,19 +22,11 @@ import {
   Info,
   Pencil,
   Save,
-  X,
-  Sparkles
+  X
 } from 'lucide-react';
 import { PortalViewId, SubstationContactProfile, SubstationRecord } from '../../types/portal';
 import { DEFAULT_SARTODI_CONTACT_PROFILE } from '../../utils/portalStorage';
-import {
-  buildMergedSubstationKpis,
-  LiveMonthRollup
-} from '../../utils/automationEngine';
-import {
-  AutomationHubPanel,
-  SmartAlertsBanner
-} from './AutomationHubPanel';
+import { buildMergedSubstationKpis } from '../../utils/automationEngine';
 import substationHeroImg from '../../assets/images/substation_hero_banner_1795116303242.jpg';
 
 const DEV_DIGITS = ['०', '१', '२', '३', '४', '५', '६', '७', '८', '९'];
@@ -56,8 +48,6 @@ interface HomeDashboardProps {
   onExportJson: () => void;
   onImportJson: (file: File) => void;
   onSaveContactProfile: (profile: SubstationContactProfile) => void;
-  onSyncMonthlyAnalytics: (months: LiveMonthRollup[]) => void;
-  onNotify: (text: string, type?: 'success' | 'warn' | 'error') => void;
 }
 
 export const HomeDashboard: React.FC<HomeDashboardProps> = ({
@@ -66,9 +56,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
   onNavigate,
   onExportJson,
   onImportJson,
-  onSaveContactProfile,
-  onSyncMonthlyAnalytics,
-  onNotify
+  onSaveContactProfile
 }) => {
   const fileInputRef = useRef<HTMLInputElement | null>(null);
 
@@ -254,19 +242,6 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
-            <button
-              type="button"
-              onClick={() => {
-                document
-                  .getElementById('sartodi-automation-hub')
-                  ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-              }}
-              className="inline-flex items-center gap-1.5 bg-emerald-500/25 hover:bg-emerald-500/35 border border-emerald-300/40 text-white text-xs font-bold px-3.5 py-2 rounded-xl transition-colors whitespace-nowrap"
-            >
-              <Sparkles className="w-3.5 h-3.5" />
-              <span>ऑटोमेशन व WhatsApp रिपोर्ट</span>
-            </button>
-
             {(sub.code === '284619' || sub.id === 'sub_284619') && (
               <button
                 type="button"
@@ -416,18 +391,6 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
           </div>
         </button>
       </div>
-
-      {/* Smart Dashboard Alerts (Free Real-Time Monitoring) */}
-      <SmartAlertsBanner sub={sub} onNavigate={onNavigate} />
-
-      {/* Automation Hub (Daily WhatsApp Report & Monthly Auto-Sync) */}
-      <AutomationHubPanel
-        sub={sub}
-        isAdmin={isAdmin}
-        onNavigate={onNavigate}
-        onSyncMonthlyAnalytics={onSyncMonthlyAnalytics}
-        onNotify={onNotify}
-      />
 
       {/* 10 Module Cards Grid */}
       <div>

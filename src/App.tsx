@@ -890,8 +890,6 @@ export default function App() {
               pushModuleToCloud('profile', { dataMap: clean });
               notify('सहाय्यक अभियंता व कंट्रोल रूम संपर्क तपशील सेव्ह व सिंक झाले!', 'success');
             }}
-            onSyncMonthlyAnalytics={handleSyncMonthlyAnalytics}
-            onNotify={notify}
           />
         )}
 
