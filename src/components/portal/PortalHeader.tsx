@@ -18,6 +18,7 @@ import {
 import { PortalStore, PortalViewId, SubstationRecord } from '../../types/portal';
 import { StaffRole, SyncChipStatus } from '../../utils/firestoreSync';
 import { BOOTSTRAPPED_ADMIN_EMAIL } from '../../firebase';
+import { PWAInstallButton } from './PWAInstallButton';
 
 interface PortalHeaderProps {
   store: PortalStore;
@@ -304,6 +305,9 @@ export const PortalHeader: React.FC<PortalHeaderProps> = ({
               {isDark ? <Sun className="w-3.5 h-3.5" /> : <Moon className="w-3.5 h-3.5" />}
               <span className="hidden sm:inline">{isDark ? 'लाईट मोड' : 'डार्क मोड'}</span>
             </button>
+
+            {/* Desktop / Mobile PWA Install Button */}
+            <PWAInstallButton />
 
             {/* Role Switcher Controls (Matches index_1.html) */}
             {!fbUser ? (

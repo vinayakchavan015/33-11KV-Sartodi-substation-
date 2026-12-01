@@ -71,6 +71,7 @@ import {
   MmReportSheetId
 } from './components/portal/MinMaxAndFaultsView';
 import { StaffSyncModal } from './components/portal/StaffSyncModal';
+import { OfflineIndicator } from './components/portal/PWAInstallButton';
 
 interface ToastMessage {
   id: number;
@@ -1351,6 +1352,9 @@ export default function App() {
           }}
         />
       )}
+
+      {/* Offline Connectivity Indicator */}
+      <OfflineIndicator />
 
       {/* Toast Notification */}
       {toast && (

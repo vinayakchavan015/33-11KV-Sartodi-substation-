@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <radialGradient id="bg" cx="50%" cy="45%" r="65%">
+      <stop offset="0%" stop-color="#1d4ed8" />
+      <stop offset="100%" stop-color="#071b4a" />
+    </radialGradient>
+    <linearGradient id="bolt" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fde047" />
+      <stop offset="65%" stop-color="#f59e0b" />
+      <stop offset="100%" stop-color="#06b6d4" />
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" rx="112" fill="url(#bg)" />
+  <g stroke="#08163a" stroke-width="14" stroke-linejoin="round" fill="none">
+    <path d="M232 104h48l56 292h-36l-44-224-44 224h-36z" />
+    <path d="M150 180h212M130 250h252M186 318h140" />
+  </g>
+  <path
+    d="M306 102 184 274h76l-52 138 140-186h-76z"
+    fill="url(#bolt)"
+    stroke="#08163a"
+    stroke-width="14"
+    stroke-linejoin="round"
+  />
+</svg>
