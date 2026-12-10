@@ -72,6 +72,7 @@ import {
 } from './components/portal/MinMaxAndFaultsView';
 import { StaffSyncModal } from './components/portal/StaffSyncModal';
 import { OfflineIndicator } from './components/portal/PWAInstallButton';
+import { AdminFaultChatbot } from './components/portal/AdminFaultChatbot';
 
 interface ToastMessage {
   id: number;
@@ -1353,13 +1354,23 @@ export default function App() {
         />
       )}
 
+      {/* Strictly Admin-Only Free Offline Substation Fault Diagnostic Chatbot */}
+      {isAdmin && (
+        <AdminFaultChatbot
+          sub={activeSub}
+          isAdmin={isAdmin}
+          onNavigate={(v) => setActiveView(v)}
+          onNotify={notify}
+        />
+      )}
+
       {/* Offline Connectivity Indicator */}
       <OfflineIndicator />
 
       {/* Toast Notification */}
       {toast && (
         <div
-          className={`no-print fixed bottom-4 right-4 z-50 px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold text-white border ${
+          className={`no-print fixed ${isAdmin ? 'bottom-20' : 'bottom-4'} right-4 z-50 px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold text-white border ${
             toast.type === 'error'
               ? 'bg-rose-600 border-rose-400'
               : toast.type === 'warn'
