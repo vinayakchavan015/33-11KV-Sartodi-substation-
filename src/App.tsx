@@ -1354,12 +1354,24 @@ export default function App() {
         />
       )}
 
-      {/* Strictly Admin-Only Free Offline Substation Fault Diagnostic Chatbot */}
-      {isAdmin && (
+      {/* Admin & Operator Free Offline Substation Smart Agent */}
+      {canOperate && (
         <AdminFaultChatbot
           sub={activeSub}
-          isAdmin={isAdmin}
+          isAdmin={canOperate}
           onNavigate={(v) => setActiveView(v)}
+          onAddTrip={(rec) => {
+            const next = [rec, ...activeSub.trips];
+            updateActiveSub((s) => ({ ...s, trips: next }));
+            pushModuleToCloud('trips', { items: next });
+            notify('ट्रिपिंग नोंद एजंटद्वारे जतन व क्लाउडवर सिंक झाली!', 'success');
+          }}
+          onAddFault={(rec) => {
+            const next = [rec, ...activeSub.faults];
+            updateActiveSub((s) => ({ ...s, faults: next }));
+            pushModuleToCloud('faults', { items: next });
+            notify('बिघाड नोंद एजंटद्वारे जतन व क्लाउडवर सिंक झाली!', 'success');
+          }}
           onNotify={notify}
         />
       )}
@@ -1370,7 +1382,7 @@ export default function App() {
       {/* Toast Notification */}
       {toast && (
         <div
-          className={`no-print fixed ${isAdmin ? 'bottom-20' : 'bottom-4'} right-4 z-50 px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold text-white border ${
+          className={`no-print fixed ${canOperate ? 'bottom-20' : 'bottom-4'} right-4 z-50 px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold text-white border ${
             toast.type === 'error'
               ? 'bg-rose-600 border-rose-400'
               : toast.type === 'warn'

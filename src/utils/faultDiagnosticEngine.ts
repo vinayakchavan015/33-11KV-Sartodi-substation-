@@ -1,4 +1,8 @@
 import { PortalViewId, SubstationRecord } from '../types/portal';
+import {
+  diagnoseDailyLossDate,
+  scanDailyLossHistory
+} from './dailyLossDiagnosticEngine';
 
 export type DiagnosticSeverity = 'critical' | 'warning' | 'info';
 
@@ -585,15 +589,30 @@ const KNOWLEDGE_BASE: KnowledgeEntry[] = [
     ],
     sartodiNotes: (sub) => {
       const latestLoss = [...sub.lossHistory].sort((a, b) => (b.year * 12 + b.monthIdx) - (a.year * 12 + a.monthIdx))[0];
-      const negCount = sub.lossHistory.filter((l) => l.lossPct < 0).length;
+      const scannedDays = scanDailyLossHistory(sub);
+      const abnormalDays = scannedDays.filter((d) => d.status === 'critical' || d.status === 'warn');
       const out: string[] = [];
+      if (abnormalDays.length > 0) {
+        const top = abnormalDays[0];
+        const rep = diagnoseDailyLossDate(sub, top.date);
+        out.push(
+          `ताजा दैनिक लॉस फरक (${top.dateFormatted}${top.overallLossPct !== null ? ` · ${top.overallLossPct.toFixed(2)}%` : ''}): ${rep.overallVerdict}`
+        );
+        if (abnormalDays.length > 1) {
+          out.push(
+            `एकूण ${abnormalDays.length} दिवसांमध्ये दैनिक लॉस फरक आढळला — सविस्तर १०-मीटर टप्प्यानुसार निदानासाठी वरचा "लॉस निदान" टॅब उघडा.`
+          );
+        }
+      } else if (scannedDays.length > 0) {
+        const latestDay = scannedDays[0];
+        out.push(
+          `ताजा दैनिक लॉस (${latestDay.dateFormatted}): ${latestDay.overallLossPct !== null ? `${latestDay.overallLossPct.toFixed(2)}%` : 'अपूर्ण'} — सामान्य मर्यादेत.`
+        );
+      }
       if (latestLoss) {
         out.push(
           `ताजा मासिक लॉस (${latestLoss.month} ${latestLoss.year}): ${latestLoss.lossPct.toFixed(3)}% (Incomer: ${latestLoss.incomerKwh.toLocaleString('en-IN')} kWh | Outgoing: ${latestLoss.outgoingKwh.toLocaleString('en-IN')} kWh)`
         );
-      }
-      if (negCount > 0) {
-        out.push(`ऐतिहासिक डेटामध्ये ${negCount} महिन्यांत निगेटिव्ह लॉस नोंदवला गेला आहे — मीटरिंग/MF सुसंगती नियमित तपासा.`);
       }
       return out;
     },
