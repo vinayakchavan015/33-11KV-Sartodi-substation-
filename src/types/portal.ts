@@ -10,7 +10,8 @@ export type PortalViewId =
   | 'pdf'
   | 'dlosses'
   | 'mmreport'
-  | 'faults';
+  | 'faults'
+  | 'attendance';
 
 export type NameplateCategory = 'transformers' | 'cts' | 'pts' | 'vcbs' | 'aux';
 
@@ -290,6 +291,38 @@ export interface SubstationContactProfile {
   controlRoomPhone: string;
 }
 
+export interface AttendanceStaffRow {
+  id: string;
+  name: string;
+  cpfNo: string;
+  designation: string;
+  attendance: Record<string, string>;
+  duty: Record<string, string>;
+  nightShifts: Record<string, string>;
+  leaveThisMonth: string;
+  leaveBefore: string;
+  leaveTotal: string;
+  publicHolidays: string;
+  remark: string;
+  hideNightTotal?: boolean;
+}
+
+export interface MonthlyAttendanceSheet {
+  ym: string;
+  headerTitle: string;
+  companyName: string;
+  staff: AttendanceStaffRow[];
+  declaration1: string;
+  declaration2: string;
+  shiftTimings: {
+    A: string;
+    B: string;
+    C: string;
+    G: string;
+  };
+  note: string;
+}
+
 export interface SubstationRecord {
   id: string;
   name: string;
@@ -310,6 +343,7 @@ export interface SubstationRecord {
   lossMf: Record<string, number>;
   minmax: Record<string, Record<string, MinMaxItemEntry>>;
   faults: FaultRecord[];
+  attendance: Record<string, MonthlyAttendanceSheet>;
 }
 
 export interface PortalStore {

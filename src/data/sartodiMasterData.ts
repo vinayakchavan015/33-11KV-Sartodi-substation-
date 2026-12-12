@@ -1,4 +1,5 @@
 import { LossHistoryRow, MonthlySummaryRow, SubstationRecord } from '../types/portal';
+import { createNov2026AttendanceSeed } from './nov2026AttendanceSeed';
 import { createNov2026MinMaxSeed } from './nov2026MinMaxSeed';
 import { createOct2026DailyLossSeed } from './oct2026DataSeed';
 import { createRealSartodiNameplates } from './sartodiRealNameplates';
@@ -233,6 +234,7 @@ export function createDefaultSartodi(): SubstationRecord {
     dailyLosses: createOct2026DailyLossSeed(),
     lossMf: {},
     minmax: createNov2026MinMaxSeed(),
-    faults: []
+    faults: [],
+    attendance: createNov2026AttendanceSeed()
   };
 }

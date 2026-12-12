@@ -262,7 +262,7 @@
     },
     "SubstationRecordModule": {
       "title": "SubstationRecordModule",
-      "description": "Module-scoped real-time document (nameplates, analytics, profile, trips, energy, loads, battery, io, handovers, faults, dailyLosses, minmax)",
+      "description": "Module-scoped real-time document (nameplates, analytics, profile, trips, energy, loads, battery, io, handovers, faults, dailyLosses, minmax, attendance)",
       "type": "object",
       "properties": {
         "substationId": {
@@ -273,7 +273,7 @@
         },
         "recordKey": {
           "type": "string",
-          "enum": ["nameplates", "analytics", "profile", "trips", "energy", "loads", "battery", "io", "handovers", "faults", "dailyLosses", "minmax"]
+          "enum": ["nameplates", "analytics", "profile", "trips", "energy", "loads", "battery", "io", "handovers", "faults", "dailyLosses", "minmax", "attendance"]
         },
         "updatedBy": {
           "type": "string",

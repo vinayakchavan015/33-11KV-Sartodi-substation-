@@ -28,6 +28,10 @@ import {
   SwitchState
 } from '../types/portal';
 import {
+  mergeDefaultAttendance,
+  needsNov2026AttendanceCloudSync
+} from '../data/nov2026AttendanceSeed';
+import {
   mergeDefaultMinMax,
   needsNov2026MinMaxCloudSync
 } from '../data/nov2026MinMaxSeed';
@@ -68,7 +72,8 @@ export type RecordModuleKey =
   | 'handovers'
   | 'faults'
   | 'dailyLosses'
-  | 'minmax';
+  | 'minmax'
+  | 'attendance';
 
 export const ALL_RECORD_KEYS: RecordModuleKey[] = [
   'nameplates',
@@ -82,7 +87,8 @@ export const ALL_RECORD_KEYS: RecordModuleKey[] = [
   'handovers',
   'faults',
   'dailyLosses',
-  'minmax'
+  'minmax',
+  'attendance'
 ];
 
 export const DEMO_RECORD_IDS = new Set<string>([
@@ -387,7 +393,8 @@ export async function uploadLocalSubstationToCloud(
       writeRecordModule(targetSub.id, 'handovers', { items: targetSub.handovers }, user.uid),
       writeRecordModule(targetSub.id, 'faults', { items: targetSub.faults }, user.uid),
       writeRecordModule(targetSub.id, 'dailyLosses', { dataMap: targetSub.dailyLosses || {} }, user.uid),
-      writeRecordModule(targetSub.id, 'minmax', { dataMap: targetSub.minmax || {} }, user.uid)
+      writeRecordModule(targetSub.id, 'minmax', { dataMap: targetSub.minmax || {} }, user.uid),
+      writeRecordModule(targetSub.id, 'attendance', { dataMap: targetSub.attendance || {} }, user.uid)
     ]);
 
     return targetSub;
@@ -470,7 +477,8 @@ export function subscribeSubstationRealtime(
   onMinMaxNeedsCloudSync?: (needsSync: boolean) => void,
   onNameplatesNeedsCloudSync?: (needsSync: boolean) => void,
   onAnalyticsNeedsCloudSync?: (needsSync: boolean) => void,
-  onDailyLossesNeedsCloudSync?: (needsSync: boolean) => void
+  onDailyLossesNeedsCloudSync?: (needsSync: boolean) => void,
+  onAttendanceNeedsCloudSync?: (needsSync: boolean) => void
 ): () => void {
   const unsubs: Unsubscribe[] = [];
 
@@ -528,6 +536,9 @@ export function subscribeSubstationRealtime(
             if (key === 'dailyLosses' && substationId === 'sub_284619') {
               onDailyLossesNeedsCloudSync?.(true);
             }
+            if (key === 'attendance' && substationId === 'sub_284619') {
+              onAttendanceNeedsCloudSync?.(true);
+            }
             return;
           }
           const d = snap.data();
@@ -561,6 +572,10 @@ export function subscribeSubstationRealtime(
             const remoteMap = d.dataMap as SubstationRecord['minmax'];
             onMinMaxNeedsCloudSync?.(needsNov2026MinMaxCloudSync(substationId, remoteMap));
             onPatch({ minmax: mergeDefaultMinMax(substationId, remoteMap) });
+          } else if (key === 'attendance' && d.dataMap) {
+            const remoteAtt = d.dataMap as SubstationRecord['attendance'];
+            onAttendanceNeedsCloudSync?.(needsNov2026AttendanceCloudSync(substationId, remoteAtt));
+            onPatch({ attendance: mergeDefaultAttendance(substationId, remoteAtt) });
           } else if (Array.isArray(d.items)) {
             onPatch({ [key]: d.items } as Partial<SubstationRecord>);
           }

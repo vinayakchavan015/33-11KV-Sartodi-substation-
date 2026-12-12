@@ -7,6 +7,7 @@ import {
   MM_ITEMS,
   MONTHS
 } from '../data/sartodiMasterData';
+import { mergeDefaultAttendance } from '../data/nov2026AttendanceSeed';
 import { mergeDefaultMinMax } from '../data/nov2026MinMaxSeed';
 import {
   mergeDefaultDailyLosses,
@@ -60,7 +61,8 @@ export function ensureSubSchema(sub: Partial<SubstationRecord>): SubstationRecor
     dailyLosses: mergeDefaultDailyLosses(subId, sub.dailyLosses),
     lossMf: sub.lossMf || {},
     minmax: mergeDefaultMinMax(subId, sub.minmax),
-    faults: Array.isArray(sub.faults) ? sub.faults : []
+    faults: Array.isArray(sub.faults) ? sub.faults : [],
+    attendance: mergeDefaultAttendance(subId, sub.attendance)
   };
 }
 

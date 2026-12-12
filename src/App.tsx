@@ -73,6 +73,7 @@ import {
 import { StaffSyncModal } from './components/portal/StaffSyncModal';
 import { OfflineIndicator } from './components/portal/PWAInstallButton';
 import { AdminFaultChatbot } from './components/portal/AdminFaultChatbot';
+import { AttendanceView } from './components/portal/AttendanceView';
 
 interface ToastMessage {
   id: number;
@@ -111,6 +112,8 @@ export default function App() {
   const autoSyncedAnalyticsRef = useRef<boolean>(false);
   const [dailyLossesNeedsCloudSync, setDailyLossesNeedsCloudSync] = useState<boolean>(false);
   const autoSyncedDailyLossesRef = useRef<boolean>(false);
+  const [attendanceNeedsCloudSync, setAttendanceNeedsCloudSync] = useState<boolean>(false);
+  const autoSyncedAttendanceRef = useRef<boolean>(false);
 
   // First-time cloud upload inline confirmation state (no window.confirm)
   const [confirmingUpload, setConfirmingUpload] = useState<boolean>(false);
@@ -257,6 +260,9 @@ export default function App() {
       },
       (needsSync) => {
         if (!cancelled) setDailyLossesNeedsCloudSync(needsSync);
+      },
+      (needsSync) => {
+        if (!cancelled) setAttendanceNeedsCloudSync(needsSync);
       }
     );
 
@@ -397,6 +403,37 @@ export default function App() {
         setWritePhase('error');
       });
   }, [fbUser, canCloudWrite, dailyLossesNeedsCloudSync, activeSub.id, activeSub.dailyLosses]);
+
+  // 1f. Automatically push Nov 2026 Attendance & Duty Chart seed to Firestore once when Admin/Operator is connected
+  useEffect(() => {
+    if (
+      !fbUser ||
+      !canCloudWrite ||
+      !attendanceNeedsCloudSync ||
+      activeSub.id !== 'sub_284619' ||
+      autoSyncedAttendanceRef.current
+    ) {
+      return;
+    }
+    if (!activeSub.attendance || Object.keys(activeSub.attendance).length === 0) return;
+    autoSyncedAttendanceRef.current = true;
+    setAttendanceNeedsCloudSync(false);
+    setWritePhase('saving');
+    void writeRecordModule(
+      activeSub.id,
+      'attendance',
+      { dataMap: activeSub.attendance as unknown as Record<string, unknown> },
+      fbUser.uid
+    )
+      .then(() => {
+        markSavedTransient();
+        notify('नोव्हेंबर २०२६ हजेरी व ड्युटी चार्ट Firebase क्लाउडवर सेव्ह झाला!', 'success');
+      })
+      .catch(() => {
+        autoSyncedAttendanceRef.current = false;
+        setWritePhase('error');
+      });
+  }, [fbUser, canCloudWrite, attendanceNeedsCloudSync, activeSub.id, activeSub.attendance]);
 
   // 2. Listen to Firebase Auth state
   useEffect(() => {
@@ -659,7 +696,8 @@ export default function App() {
       handovers: [],
       dailyLosses: {},
       minmax: {},
-      faults: []
+      faults: [],
+      attendance: {}
     };
     setStore((prev) => ({
       activeId: id,
@@ -1251,6 +1289,37 @@ export default function App() {
               });
               setActiveView('mmreport');
             }}
+          />
+        )}
+
+        {activeView === 'attendance' && (
+          <AttendanceView
+            sub={activeSub}
+            isAdmin={canOperate}
+            canDownloadPdf={canDownloadPdf}
+            onPdfLocked={handlePdfLocked}
+            onBack={() => setActiveView('home')}
+            onSaveMonth={(ym, sheet) => {
+              const nextAttendance = {
+                ...(activeSub.attendance || {}),
+                [ym]: sheet
+              };
+              updateActiveSub((s) => ({ ...s, attendance: nextAttendance }));
+              pushModuleToCloud('attendance', {
+                dataMap: nextAttendance as unknown as Record<string, unknown>
+              });
+              notify(`${ym} हजेरी व ड्युटी चार्ट जतन व क्लाउडवर सिंक झाला!`, 'success');
+            }}
+            onDeleteMonth={(ym) => {
+              const nextAttendance = { ...(activeSub.attendance || {}) };
+              delete nextAttendance[ym];
+              updateActiveSub((s) => ({ ...s, attendance: nextAttendance }));
+              pushModuleToCloud('attendance', {
+                dataMap: nextAttendance as unknown as Record<string, unknown>
+              });
+              notify(`${ym} महिन्याचा हजेरी डेटा काढला गेला.`, 'warn');
+            }}
+            onNotify={notify}
           />
         )}
       </main>

@@ -160,11 +160,11 @@ service cloud.firestore {
     }
 
     function isAllowedRecordKey(k) {
-      return k in ['nameplates', 'analytics', 'profile', 'trips', 'energy', 'loads', 'battery', 'io', 'handovers', 'faults', 'dailyLosses', 'minmax'];
+      return k in ['nameplates', 'analytics', 'profile', 'trips', 'energy', 'loads', 'battery', 'io', 'handovers', 'faults', 'dailyLosses', 'minmax', 'attendance'];
     }
 
     function isOperatorWritableRecordKey(k) {
-      return k in ['trips', 'energy', 'loads', 'battery', 'io', 'handovers', 'faults', 'dailyLosses', 'minmax'];
+      return k in ['trips', 'energy', 'loads', 'battery', 'io', 'handovers', 'faults', 'dailyLosses', 'minmax', 'attendance'];
     }
 
     function isValidRecordModule(data, substationId, recordKey) {

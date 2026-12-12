@@ -418,6 +418,82 @@ td.mm-cell {
   body.print-bat .print-only-flex {
     display: flex !important;
   }
+
+  /* Mode 8: Official Monthly Attendance, Duty Chart & Night Shifts PDF (body.print-attendance) */
+  body.print-attendance #attendancePrintArea {
+    display: block !important;
+    border: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    color: #000000 !important;
+    overflow: visible !important;
+    width: 100% !important;
+  }
+  body.print-attendance #attendancePrintArea * {
+    color: #000000 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  body.print-attendance table.att-sheet th,
+  body.print-attendance table.att-sheet td {
+    border: 1px solid #000000 !important;
+    font-size: 8.2px !important;
+    padding: 1.5px 2px !important;
+    line-height: 1.15 !important;
+  }
+  body.print-attendance .att-title-main {
+    font-size: 14px !important;
+  }
+  body.print-attendance .att-title-sub {
+    font-size: 10px !important;
+  }
+  body.print-attendance .att-section-banner {
+    font-size: 13px !important;
+    padding: 3px 4px !important;
+  }
+  body.print-attendance .att-note-box {
+    font-size: 9px !important;
+    margin-top: 6px !important;
+  }
+}
+
+/* Official MSEDCL Attendance & Duty Chart Sheet Table */
+.att-sheet-wrap {
+  background: #ffffff;
+  color: #000000;
+  padding: 14px;
+  border: 1px solid #cbd5e1;
+  border-radius: 12px;
+  overflow-x: auto;
+}
+table.att-sheet {
+  border-collapse: collapse;
+  width: 100%;
+  color: #000000;
+  background: #ffffff;
+  table-layout: fixed;
+}
+table.att-sheet th,
+table.att-sheet td {
+  border: 1px solid #000000;
+  padding: 2px 3px;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 10px;
+  line-height: 1.2;
+  color: #000000;
+  background: #ffffff;
+}
+.att-off-vert {
+  display: inline-block;
+  writing-mode: vertical-rl;
+  transform: rotate(180deg);
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  line-height: 1;
 }
 
 .print-only-block,

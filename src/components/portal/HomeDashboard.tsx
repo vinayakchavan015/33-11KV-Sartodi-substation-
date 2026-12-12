@@ -17,6 +17,7 @@ import {
   Phone,
   MapPin,
   Calendar,
+  CalendarCheck2,
   ShieldCheck,
   UserCheck,
   Info,
@@ -210,6 +211,14 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
       meta: openFaultsCount > 0 ? `${openFaultsCount} प्रलंबित` : `${sub.faults.length} नोंदी`,
       icon: <Wrench className="w-5 h-5" />,
       accent: 'bg-pink-50 dark:bg-pink-950/60 text-pink-700 dark:text-pink-300 border-pink-200 dark:border-pink-800'
+    },
+    {
+      id: 'attendance',
+      title: 'मासिक हजेरी, ड्युटी चार्ट व नाईट शिफ्ट',
+      subtitle: 'दर महिना एडिटेबल हजेरी पत्रक, ड्युटी चार्ट, नाईट शिफ्ट (ऑटो एकूण) व अधिकृत A4 Landscape PDF डाउनलोड',
+      meta: `${Object.keys(sub.attendance || {}).length} महिने`,
+      icon: <CalendarCheck2 className="w-5 h-5" />,
+      accent: 'bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-emerald-800'
     }
   ];
 
@@ -396,7 +405,7 @@ export const HomeDashboard: React.FC<HomeDashboardProps> = ({
       <div>
         <div className="flex items-center justify-between mb-3">
           <h2 className="text-sm sm:text-base font-extrabold text-slate-800 dark:text-slate-100">
-            उपकेंद्र विभाग व रजिस्टर्स (10 मॉड्यूल्स)
+            उपकेंद्र विभाग व रजिस्टर्स (11 मॉड्यूल्स)
           </h2>
           <span className="text-xs font-semibold text-slate-500 dark:text-slate-400">
             तपशील पाहण्यासाठी किंवा नोंदणीसाठी कार्डवर क्लिक करा
