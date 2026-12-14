@@ -460,7 +460,7 @@ export const AdminFaultChatbot: React.FC<AdminFaultChatbotProps> = ({
           type="button"
           onClick={() => setOpen(true)}
           aria-label="उपकेंद्र स्मार्ट एजंट उघडा"
-          className="no-print fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-lg border border-slate-700 dark:border-blue-400/40 transition-transform duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 whitespace-nowrap shrink-0"
+          className="no-print fixed bottom-20 lg:bottom-5 right-3.5 lg:right-5 z-40 inline-flex items-center gap-2 min-h-[44px] px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-blue-600 dark:hover:bg-blue-500 text-white text-xs sm:text-sm font-bold shadow-lg border border-slate-700 dark:border-blue-400/40 transition-transform duration-150 active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 whitespace-nowrap shrink-0"
         >
           <Bot className="w-4 h-4 shrink-0" />
           <span className="hidden sm:inline">स्मार्ट उपकेंद्र एजंट</span>

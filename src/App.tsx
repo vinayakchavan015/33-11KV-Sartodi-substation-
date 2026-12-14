@@ -71,9 +71,43 @@ import {
   MmReportSheetId
 } from './components/portal/MinMaxAndFaultsView';
 import { StaffSyncModal } from './components/portal/StaffSyncModal';
-import { OfflineIndicator } from './components/portal/PWAInstallButton';
+import {
+  AppLaunchSplash,
+  AppUpdateToast,
+  OfflineIndicator,
+  PlayStoreInstallBanner
+} from './components/portal/PWAInstallButton';
 import { AdminFaultChatbot } from './components/portal/AdminFaultChatbot';
 import { AttendanceView } from './components/portal/AttendanceView';
+import { MobileBottomNav } from './components/portal/MobileBottomNav';
+
+const VALID_PORTAL_VIEWS: PortalViewId[] = [
+  'home',
+  'sld',
+  'analytics',
+  'equipment',
+  'tripping',
+  'energy',
+  'handover',
+  'batio',
+  'pdf',
+  'dlosses',
+  'mmreport',
+  'faults',
+  'attendance'
+];
+
+function getInitialViewFromUrl(): PortalViewId {
+  try {
+    const param = new URLSearchParams(window.location.search).get('view') as PortalViewId | null;
+    if (param && VALID_PORTAL_VIEWS.includes(param)) {
+      return param;
+    }
+  } catch {
+    // ignore URL parse errors
+  }
+  return 'home';
+}
 
 interface ToastMessage {
   id: number;
@@ -83,7 +117,7 @@ interface ToastMessage {
 
 export default function App() {
   const [store, setStore] = useState<PortalStore>(() => loadPortalStore());
-  const [activeView, setActiveView] = useState<PortalViewId>('home');
+  const [activeView, setActiveView] = useState<PortalViewId>(() => getInitialViewFromUrl());
   const [isDark, setIsDark] = useState<boolean>(() => {
     try {
       return localStorage.getItem(THEME_KEY) === 'dark';
@@ -152,12 +186,49 @@ export default function App() {
 
   useEffect(() => {
     document.documentElement.classList.toggle('dark', isDark);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) {
+      metaTheme.setAttribute('content', isDark ? '#090e1a' : '#0f2952');
+    }
     try {
       localStorage.setItem(THEME_KEY, isDark ? 'dark' : 'light');
     } catch {
       // ignore storage quota errors
     }
   }, [isDark]);
+
+  // Native Android hardware back button / gesture support inside installed PWA
+  const navigateToView = (nextView: PortalViewId) => {
+    setActiveView((curr) => {
+      if (curr === nextView) return curr;
+      try {
+        window.history.pushState({ portalView: nextView }, '');
+      } catch {
+        // ignore sandboxed history errors
+      }
+      return nextView;
+    });
+  };
+
+  useEffect(() => {
+    try {
+      if (!window.history.state?.portalView) {
+        window.history.replaceState({ portalView: activeView }, '');
+      }
+    } catch {
+      // ignore sandboxed history errors
+    }
+    const handlePopState = (ev: PopStateEvent) => {
+      const target = ev.state?.portalView as PortalViewId | undefined;
+      if (target && VALID_PORTAL_VIEWS.includes(target)) {
+        setActiveView(target);
+      } else {
+        setActiveView('home');
+      }
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
 
   const notify = (
     text: string,
@@ -795,9 +866,15 @@ export default function App() {
   };
 
   const pendingRequestsCount = requests.filter((r) => r.status === 'pending').length;
+  const openFaultsCount = (activeSub.faults || []).filter(
+    (f) => f.status === 'बिघाड (Open)' || f.status === 'दुरुस्ती सुरू' || f.status === 'प्रलंबित'
+  ).length;
 
   return (
     <div className="min-h-screen flex flex-col">
+      <AppLaunchSplash />
+      <AppUpdateToast />
+
       <PortalHeader
         store={store}
         activeSub={activeSub}
@@ -819,10 +896,12 @@ export default function App() {
           notify('उपकेंद्र बदलले गेले.', 'success');
         }}
         onAddSubstation={handleAddSubstation}
-        onNavigate={(v) => setActiveView(v)}
+        onNavigate={(v) => navigateToView(v)}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 py-5">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-3 sm:px-6 pt-4 pb-24 lg:py-5">
+        {/* Play Store-style App Install Card (Auto-hides once installed in Standalone App mode) */}
+        <PlayStoreInstallBanner />
         {/* Email verification helper banner ONLY if signed in with unverified Email/Password */}
         {fbUser && !fbUser.emailVerified && (
           <div className="no-print mb-4 bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-700 rounded-2xl p-4 flex flex-wrap items-center justify-between gap-3">
@@ -915,7 +994,7 @@ export default function App() {
                   key: c.key + 1
                 }));
               }
-              setActiveView(v);
+              navigateToView(v);
             }}
             onExportJson={handleExportJson}
             onImportJson={handleImportJson}
@@ -1428,7 +1507,7 @@ export default function App() {
         <AdminFaultChatbot
           sub={activeSub}
           isAdmin={canOperate}
-          onNavigate={(v) => setActiveView(v)}
+          onNavigate={(v) => navigateToView(v)}
           onAddTrip={(rec) => {
             const next = [rec, ...activeSub.trips];
             updateActiveSub((s) => ({ ...s, trips: next }));
@@ -1445,13 +1524,22 @@ export default function App() {
         />
       )}
 
+      {/* Native Android Material-3 Mobile Bottom Navigation Dock */}
+      <MobileBottomNav
+        activeView={activeView}
+        onNavigate={(v) => navigateToView(v)}
+        openFaultsCount={openFaultsCount}
+      />
+
       {/* Offline Connectivity Indicator */}
       <OfflineIndicator />
 
       {/* Toast Notification */}
       {toast && (
         <div
-          className={`no-print fixed ${canOperate ? 'bottom-20' : 'bottom-4'} right-4 z-50 px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold text-white border ${
+          className={`no-print fixed ${
+            canOperate ? 'bottom-36 lg:bottom-20' : 'bottom-20 lg:bottom-4'
+          } right-4 z-50 px-4 py-2.5 rounded-xl shadow-lg text-xs font-bold text-white border ${
             toast.type === 'error'
               ? 'bg-rose-600 border-rose-400'
               : toast.type === 'warn'
